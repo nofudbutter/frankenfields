@@ -1,0 +1,327 @@
+{
+ "county": {
+  "code": "130181",
+  "name": "Xinji City",
+  "city": "Shijiazhuang",
+  "zone": "Central-south plain",
+  "area_km2": 940.6
+ },
+ "season": 2026,
+ "frankenfields": "0.1.0",
+ "python": "3.12.13",
+ "params": {
+  "resolution": 10.0,
+  "max_cloud": 60.0,
+  "dates_per_month": 3,
+  "seg_scale": 150.0,
+  "seg_sigma": 0.5,
+  "seg_min_size": 50,
+  "min_parcel_ha": 0.3,
+  "cropland_min_frac": 0.5,
+  "threshold": 0.6,
+  "pure_present": 0.8,
+  "pure_absent": 0.1,
+  "other_absent": 0.05,
+  "max_per_class": 400,
+  "workers": 16,
+  "seed": 0
+ },
+ "model": "TabPFN 2.2.1 (n_estimators=4, mps)",
+ "scenes": {
+  "3": [
+   {
+    "date": "2026-03-07",
+    "tiles": [
+     "50SLG",
+     "50SLH"
+    ],
+    "cloud": 4.7,
+    "ids": [
+     "S2B_50SLG_20260307_1_L2A",
+     "S2B_50SLH_20260307_0_L2A"
+    ]
+   },
+   {
+    "date": "2026-03-12",
+    "tiles": [
+     "50SLG",
+     "50SLH"
+    ],
+    "cloud": 25.3,
+    "ids": [
+     "S2C_50SLG_20260312_0_L2A",
+     "S2C_50SLH_20260312_1_L2A"
+    ]
+   },
+   {
+    "date": "2026-03-17",
+    "tiles": [
+     "50SLG",
+     "50SLH"
+    ],
+    "cloud": 44.3,
+    "ids": [
+     "S2B_50SLG_20260317_0_L2A",
+     "S2B_50SLH_20260317_1_L2A"
+    ]
+   }
+  ],
+  "4": [
+   {
+    "date": "2026-04-01",
+    "tiles": [
+     "50SLG",
+     "50SLH"
+    ],
+    "cloud": 14.1,
+    "ids": [
+     "S2C_50SLG_20260401_0_L2A",
+     "S2C_50SLH_20260401_0_L2A"
+    ]
+   },
+   {
+    "date": "2026-04-06",
+    "tiles": [
+     "50SLG",
+     "50SLH"
+    ],
+    "cloud": 0.1,
+    "ids": [
+     "S2B_50SLG_20260406_0_L2A",
+     "S2B_50SLH_20260406_0_L2A"
+    ]
+   },
+   {
+    "date": "2026-04-11",
+    "tiles": [
+     "50SLG",
+     "50SLH"
+    ],
+    "cloud": 15.8,
+    "ids": [
+     "S2C_50SLG_20260411_0_L2A",
+     "S2C_50SLH_20260411_0_L2A"
+    ]
+   }
+  ],
+  "5": [
+   {
+    "date": "2026-05-11",
+    "tiles": [
+     "50SLG",
+     "50SLH"
+    ],
+    "cloud": 0.6,
+    "ids": [
+     "S2C_50SLG_20260511_0_L2A",
+     "S2C_50SLH_20260511_0_L2A"
+    ]
+   },
+   {
+    "date": "2026-05-13",
+    "tiles": [
+     "50SLG",
+     "50SLH"
+    ],
+    "cloud": 37.6,
+    "ids": [
+     "S2A_50SLG_20260513_1_L2A",
+     "S2A_50SLH_20260513_1_L2A"
+    ]
+   },
+   {
+    "date": "2026-05-31",
+    "tiles": [
+     "50SLG"
+    ],
+    "cloud": 42.7,
+    "ids": [
+     "S2C_50SLG_20260531_0_L2A"
+    ]
+   }
+  ],
+  "6": [
+   {
+    "date": "2026-06-02",
+    "tiles": [
+     "50SLG",
+     "50SLH"
+    ],
+    "cloud": 16.1,
+    "ids": [
+     "S2A_50SLG_20260602_1_L2A",
+     "S2A_50SLH_20260602_1_L2A"
+    ]
+   },
+   {
+    "date": "2026-06-10",
+    "tiles": [
+     "50SLG",
+     "50SLH"
+    ],
+    "cloud": 12.9,
+    "ids": [
+     "S2C_50SLG_20260610_0_L2A",
+     "S2C_50SLH_20260610_0_L2A"
+    ]
+   },
+   {
+    "date": "2026-06-22",
+    "tiles": [
+     "50SLG",
+     "50SLH"
+    ],
+    "cloud": 1.1,
+    "ids": [
+     "S2A_50SLG_20260622_1_L2A",
+     "S2A_50SLH_20260622_1_L2A"
+    ]
+   }
+  ],
+  "7": [
+   {
+    "date": "2026-07-05",
+    "tiles": [
+     "50SLG",
+     "50SLH"
+    ],
+    "cloud": 15.6,
+    "ids": [
+     "S2B_50SLG_20260705_0_L2A",
+     "S2B_50SLH_20260705_0_L2A"
+    ]
+   },
+   {
+    "date": "2026-07-15",
+    "tiles": [
+     "50SLG",
+     "50SLH"
+    ],
+    "cloud": 15.6,
+    "ids": [
+     "S2B_50SLG_20260715_0_L2A",
+     "S2B_50SLH_20260715_0_L2A"
+    ]
+   },
+   {
+    "date": "2026-07-20",
+    "tiles": [
+     "50SLG"
+    ],
+    "cloud": 22.1,
+    "ids": [
+     "S2C_50SLG_20260720_0_L2A"
+    ]
+   }
+  ],
+  "8": [
+   {
+    "date": "2026-08-04",
+    "tiles": [
+     "50SLG",
+     "50SLH"
+    ],
+    "cloud": 40.1,
+    "ids": [
+     "S2B_50SLG_20260804_0_L2A",
+     "S2B_50SLH_20260804_0_L2A"
+    ]
+   },
+   {
+    "date": "2026-08-09",
+    "tiles": [
+     "50SLG",
+     "50SLH"
+    ],
+    "cloud": 26.0,
+    "ids": [
+     "S2C_50SLG_20260809_0_L2A",
+     "S2C_50SLH_20260809_0_L2A"
+    ]
+   },
+   {
+    "date": "2026-08-21",
+    "tiles": [
+     "50SLG",
+     "50SLH"
+    ],
+    "cloud": 27.3,
+    "ids": [
+     "S2A_50SLG_20260821_1_L2A",
+     "S2A_50SLH_20260821_2_L2A"
+    ]
+   }
+  ],
+  "9": [
+   {
+    "date": "2026-09-03",
+    "tiles": [
+     "50SLG",
+     "50SLH"
+    ],
+    "cloud": 0.1,
+    "ids": [
+     "S2B_50SLG_20260903_0_L2A",
+     "S2B_50SLH_20260903_0_L2A"
+    ]
+   },
+   {
+    "date": "2026-09-10",
+    "tiles": [
+     "50SLG",
+     "50SLH"
+    ],
+    "cloud": 0.0,
+    "ids": [
+     "S2A_50SLG_20260910_2_L2A",
+     "S2A_50SLH_20260910_1_L2A"
+    ]
+   },
+   {
+    "date": "2026-09-23",
+    "tiles": [
+     "50SLG",
+     "50SLH"
+    ],
+    "cloud": 0.0,
+    "ids": [
+     "S2B_50SLG_20260923_0_L2A",
+     "S2B_50SLH_20260923_0_L2A"
+    ]
+   }
+  ]
+ },
+ "grid": {
+  "crs": "EPSG:32650",
+  "transform": [
+   10.0,
+   0.0,
+   334460.0,
+   0.0,
+   -10.0,
+   4221530.0
+  ],
+  "width": 3205,
+  "height": 5478
+ },
+ "seconds": 131.1,
+ "training": {
+  "years": [
+   2019,
+   2020
+  ],
+  "size": 2000,
+  "counts": {
+   "wheat_maize": 500,
+   "maize_single": 500,
+   "wheat_single": 500,
+   "other_crop": 500
+  }
+ },
+ "sources": {
+  "imagery": "Sentinel-2 L2A via Earth Search STAC (AWS Open Data), Copernicus data",
+  "cropland": "ESA WorldCover 2021 v200",
+  "weak_labels": "30 m winter wheat and maize maps of China (historical years only)",
+  "boundaries": "2009 administrative boundaries (simplified for display)"
+ }
+}

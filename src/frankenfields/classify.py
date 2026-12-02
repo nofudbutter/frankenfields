@@ -96,6 +96,7 @@ class SeasonalModel:
     def __init__(self, prefer: str = "tabpfn", n_estimators: int = 4, seed: int = 0, device: str | None = None):
         self.winter = CropModel(prefer, n_estimators, seed, device)
         self.summer = CropModel(prefer, n_estimators, seed, device)
+        self.winter_cols, self.summer_cols = list(WINTER), list(SUMMER)
         self.features = sorted(set(WINTER) | set(SUMMER))
         self.classes_ = list(PATTERNS)
 
@@ -107,15 +108,24 @@ class SeasonalModel:
     def fallback_reason(self) -> str:
         return self.winter.fallback_reason or self.summer.fallback_reason
 
+    def use_features(self, cols: list[str]) -> "SeasonalModel":
+        """Restrict the two seasonal models to the given feature columns."""
+        win = ("mar", "apr", "may", "jun", "spring")
+        sumr = ("jun", "jul", "aug", "sep", "summer")
+        self.winter_cols = [c for c in cols if any(m in c for m in win)]
+        self.summer_cols = [c for c in cols if any(m in c for m in sumr)]
+        self.features = sorted(set(self.winter_cols) | set(self.summer_cols))
+        return self
+
     def fit(self, X: pd.DataFrame, y: pd.Series) -> "SeasonalModel":
         y = y.astype(str)
-        self.winter.fit(X[WINTER], y.map(HAS_WHEAT).map({1: "wheat", 0: "no_wheat"}))
-        self.summer.fit(X[SUMMER], y.map(HAS_MAIZE).map({1: "maize", 0: "no_maize"}))
+        self.winter.fit(X[self.winter_cols], y.map(HAS_WHEAT).map({1: "wheat", 0: "no_wheat"}))
+        self.summer.fit(X[self.summer_cols], y.map(HAS_MAIZE).map({1: "maize", 0: "no_maize"}))
         return self
 
     def season_proba(self, X: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
-        pw = self.winter.predict_proba_raw(X[WINTER])["wheat"]
-        pm = self.summer.predict_proba_raw(X[SUMMER])["maize"]
+        pw = self.winter.predict_proba_raw(X[self.winter_cols])["wheat"]
+        pm = self.summer.predict_proba_raw(X[self.summer_cols])["maize"]
         return pw, pm
 
     def predict_proba(self, X: pd.DataFrame, batch: int = 2000) -> pd.DataFrame:
@@ -129,3 +139,12 @@ def apply_threshold(proba: pd.DataFrame, threshold: float) -> tuple[pd.Series, p
     conf = proba.max(axis=1)
     best = proba.idxmax(axis=1).where(conf >= threshold, UNCLASSIFIED)
     return best.astype(str), conf.astype(float)
+
+
+def make_model(kind: str, feature_cols: list[str], prefer: str = "tabpfn", seed: int = 0):
+    """Factory used by the pipeline and validation so both always train the same model."""
+    if kind == "seasonal":
+        return SeasonalModel(prefer=prefer, seed=seed).use_features(feature_cols)
+    m = CropModel(prefer=prefer, seed=seed)
+    m.feature_subset = feature_cols
+    return m

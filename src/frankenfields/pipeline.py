@@ -14,9 +14,9 @@ import numpy as np
 import pandas as pd
 
 from . import __version__
-from .classify import CropModel, apply_threshold
+from .classify import apply_threshold, make_model
 from .config import DEMO_DIR, NON_CROPLAND, PATTERNS, Params, Settings
-from .features import FEATURES, NDVI_COLS, parcel_features
+from .features import ALL_FEATURES, FEATURE_SETS, FEATURES, NDVI_COLS, add_anomalies, parcel_features
 from .grid import Grid, geometry_mask, make_grid, pixel_area_ha
 from .imagery import Composites, build_composites
 from .inputs import inspect_inputs
@@ -29,7 +29,7 @@ from .worldcover import CROPLAND, landcover
 
 TRAIN_YEARS = (2019, 2020)
 POOL_PATH = DEMO_DIR / "training_pool.parquet"
-TRAIN_COLS = ["code", "parcel_id", "year", "label", "area_ha", "cropland_frac", "wheat_frac", "maize_frac"] + FEATURES
+TRAIN_COLS = ["code", "parcel_id", "year", "label", "area_ha", "cropland_frac", "wheat_frac", "maize_frac"] + ALL_FEATURES
 
 
 @dataclass
@@ -87,6 +87,7 @@ def parcelize(county, year: int, params: Params, settings: Settings, log: RunLog
     table["pixels"] = pixel_counts(labels, n)[1:]
     table["cropland_frac"] = crop_frac
     table["is_cropland"] = table["cropland_frac"] >= params.cropland_min_frac
+    table = add_anomalies(table, table["is_cropland"])
     crop_ha = float(table.loc[table["is_cropland"], "area_ha"].sum())
     log.ok("cropland", f"{int(table['is_cropland'].sum()):,} of {n:,} parcels are cropland "
            f"(>= {params.cropland_min_frac:.0%} WorldCover cropland), {crop_ha:,.0f} ha",
@@ -140,11 +141,13 @@ def load_or_build_training(county, params: Params, settings: Settings, log: RunL
 
 def classify_parcels(table: pd.DataFrame, train: pd.DataFrame, params: Params, log: RunLog, prefer: str = "tabpfn"):
     t0 = time.time()
-    model = CropModel(prefer=prefer, seed=params.seed).fit(train[FEATURES], train["label"])
+    cols = FEATURE_SETS[params.feature_set]
+    model = make_model(params.model, cols, prefer, params.seed)
+    model.fit(train[cols] if params.model != "seasonal" else train, train["label"])
     if model.fallback_reason:
         log.warn("classify", f"Fell back to {model.name}: {model.fallback_reason}")
     crop = table[table["is_cropland"]]
-    proba = model.predict_proba(crop[FEATURES])
+    proba = model.predict_proba(crop[cols] if params.model != "seasonal" else crop)
     pattern, conf = apply_threshold(proba, params.threshold)
     out = table.copy()
     out["pattern"] = NON_CROPLAND

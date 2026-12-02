@@ -1,0 +1,144 @@
+{
+ "county": {
+  "code": "130181",
+  "name": "Xinji City"
+ },
+ "train_year": 2019,
+ "test_year": 2020,
+ "trained_on": "Gaocheng City",
+ "model": "TabPFN 2.2.1 (n_estimators=4, mps)",
+ "train_counts": {
+  "wheat_maize": 400,
+  "wheat_single": 400,
+  "other_crop": 400,
+  "maize_single": 123
+ },
+ "reference_parcels": 12895,
+ "overall_accuracy": 0.3463,
+ "kappa": 0.114,
+ "macro_f1": 0.4267,
+ "per_class_f1": {
+  "wheat_maize": 0.4497,
+  "maize_single": 0.5952,
+  "wheat_single": 0.0666,
+  "other_crop": 0.5953
+ },
+ "per_class_support": {
+  "wheat_maize": 10918,
+  "maize_single": 440,
+  "wheat_single": 676,
+  "other_crop": 861
+ },
+ "confusion_matrix": {
+  "labels": [
+   "wheat_maize",
+   "maize_single",
+   "wheat_single",
+   "other_crop"
+  ],
+  "rows_reference_cols_predicted": [
+   [
+    3217,
+    30,
+    7226,
+    445
+   ],
+   [
+    5,
+    261,
+    28,
+    146
+   ],
+   [
+    167,
+    1,
+    273,
+    235
+   ],
+   [
+    0,
+    145,
+    1,
+    715
+   ]
+  ]
+ },
+ "thresholded": {
+  "threshold": 0.6,
+  "unclassified_share": 0.0479,
+  "accuracy_on_classified": 0.346
+ },
+ "high_confidence_reference": {
+  "description": "parcels where the maps are pure AND the test-season NDVI follows the crop calendar",
+  "parcels": 12551,
+  "overall_accuracy": 0.355,
+  "macro_f1": 0.4844,
+  "per_class_f1": {
+   "wheat_maize": 0.4549,
+   "maize_single": 0.7452,
+   "wheat_single": 0.0669,
+   "other_crop": 0.6707
+  },
+  "per_class_support": {
+   "wheat_maize": 10749,
+   "maize_single": 280,
+   "wheat_single": 661,
+   "other_crop": 861
+  },
+  "confusion_matrix": {
+   "labels": [
+    "wheat_maize",
+    "maize_single",
+    "wheat_single",
+    "other_crop"
+   ],
+   "rows_reference_cols_predicted": [
+    [
+     3214,
+     1,
+     7226,
+     308
+    ],
+    [
+     0,
+     253,
+     0,
+     27
+    ],
+    [
+     167,
+     0,
+     273,
+     221
+    ],
+    [
+     0,
+     145,
+     1,
+     715
+    ]
+   ]
+  }
+ },
+ "area": [
+  {
+   "crop": "winter_wheat",
+   "map_ha": 54328.58,
+   "predicted_ha": 49076.36,
+   "difference_pct": -9.67
+  },
+  {
+   "crop": "maize",
+   "map_ha": 47506.35,
+   "predicted_ha": 18427.2,
+   "difference_pct": -61.21
+  },
+  {
+   "crop": "wheat_maize_double_crop",
+   "map_ha": 42253.96,
+   "predicted_ha": 14514.14,
+   "difference_pct": -65.65
+  }
+ ],
+ "caveat": "Reference labels come from the historical 30 m crop maps, which are themselves model products, not field observations. Agreement measures consistency with those maps, not true accuracy."
+}

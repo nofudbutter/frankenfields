@@ -9,9 +9,9 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import accuracy_score, cohen_kappa_score, confusion_matrix, f1_score
 
-from .classify import CropModel, apply_threshold
+from .classify import apply_threshold, make_model
 from .config import PATTERNS, Params, Settings, UNCLASSIFIED
-from .features import FEATURES
+from .features import FEATURE_SETS
 from .labels import map_fractions, weak_labels
 from .pipeline import build_training, demo_dir, parcelize
 from .regions import get_county
@@ -62,9 +62,12 @@ def cross_year(code: str, train_year: int = 2019, test_year: int = 2020, params:
     train = train[train["year"] == train_year]
     pz = parcelize(county, test_year, params, settings, log)
     fr = map_fractions(pz.labels, pz.grid, len(pz.table), settings, test_year, log)
-    model = CropModel(prefer=prefer, seed=params.seed).fit(train[FEATURES], train["label"])
+    cols = FEATURE_SETS[params.feature_set]
+    model = make_model(params.model, cols, prefer, params.seed)
+    seasonal = params.model == "seasonal"
+    model.fit(train if seasonal else train[cols], train["label"])
     crop = pz.table[pz.table["is_cropland"]]
-    proba = model.predict_proba(crop[FEATURES])
+    proba = model.predict_proba(crop if seasonal else crop[cols])
     pattern, conf = apply_threshold(proba, params.threshold)
     argmax = proba.idxmax(axis=1)
     ref = reference_labels(fr, pz.table["is_cropland"], params).reindex(crop.index)

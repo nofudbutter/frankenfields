@@ -1,0 +1,7 @@
+pattern,label,area_ha,share_of_cropland_pct,parcel_count
+wheat_maize,Winter wheat -> summer maize,0.00,0.00,0
+maize_single,Single-season maize,239.00,7.40,87
+wheat_single,Winter wheat only,0.00,0.00,0
+other_crop,Other crops,2914.30,90.22,882
+unclassified,Unclassified (low confidence),76.90,2.38,28
+total,Cropland total,3230.20,100.00,997

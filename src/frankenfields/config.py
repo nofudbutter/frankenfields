@@ -101,6 +101,8 @@ class Params:
     max_per_class: int = 400
     workers: int = 16
     seed: int = 0
+    model: str = "seasonal"  # "seasonal" (winter + summer decisions) or "4class"
+    feature_set: str = "raw+anom"  # see features.FEATURE_SETS
 
 
 @dataclass
