@@ -16,11 +16,11 @@ import pandas as pd
 from . import __version__
 from .classify import CropModel, apply_threshold
 from .config import DEMO_DIR, NON_CROPLAND, PATTERNS, Params, Settings
-from .features import FEATURES, parcel_features
+from .features import FEATURES, NDVI_COLS, parcel_features
 from .grid import Grid, geometry_mask, make_grid, pixel_area_ha
 from .imagery import Composites, build_composites
 from .inputs import inspect_inputs
-from .labels import describe_labels, map_fractions, sample_per_class, weak_labels
+from .labels import clean_by_template, describe_labels, map_fractions, sample_per_class, weak_labels
 from .parcels import pixel_counts, polygons, segment, zonal_mean
 from .regions import get_county
 from .report import crop_table, pattern_table, write_csv
@@ -106,6 +106,10 @@ def build_training(county, params: Params, settings: Settings, log: RunLog, year
         df["label"] = lab
         df["year"] = year
         df = df[df["label"].notna()]
+        df, removed = clean_by_template(df, "label", NDVI_COLS)
+        log.ok("labels", f"{year}: phenology consistency filter removed "
+               + ", ".join(f"{k} {v}" for k, v in removed.items() if v) + f"; {len(df):,} parcels remain",
+               year=year, removed=removed, remaining=describe_labels(df["label"]))
         frames.append(sample_per_class(df, "label", params.max_per_class, params.seed))
     train = pd.concat(frames)
     train.index.name = "parcel_id"

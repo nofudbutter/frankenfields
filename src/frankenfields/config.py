@@ -79,7 +79,7 @@ ZONES = {
 }
 
 # Demo counties (2009 administrative codes).
-DEMO_COUNTIES = ["130182", "130183", "130181", "130728"]
+DEMO_COUNTIES = ["130182", "130183", "130181", "130706"]
 
 
 @dataclass
