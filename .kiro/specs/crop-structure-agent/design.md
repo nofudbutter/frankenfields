@@ -124,7 +124,13 @@ Per parcel: monthly mean NDVI and NDMI for March to September (14 values), plus
   wheat <= 0.1; `wheat_single` if wheat >= 0.8 and maize <= 0.1; `other_crop` if both <= 0.05 and
   the parcel is cropland. Everything else is not used for training.
 - Crop-calendar rules: wheat present requires `ndvi_spring_max >= 0.5`; maize present requires
-  `ndvi_summer_max >= 0.5`; `maize_single` requires `ndvi_spring_max < 0.4`.
+  `ndvi_summer_max >= 0.5`; `maize_single` requires `ndvi_spring_max < 0.4`; `wheat_single`
+  requires `ndvi_summer_max < 0.6` (a green summer means the maize map missed the maize: without
+  this rule 2019 -> 2020 agreement in Xinji was 0.43, with it 0.89).
+- Model: one 4-class TabPFN on raw + anomaly features (monthly value minus the county-season
+  cropland median). Chosen by a year-out test (train on 2019 labels of three counties, test on
+  2020): map agreement 0.82-0.89 per county. A per-season two-model variant was tested and
+  dropped (worse in two of three counties).
 - At most 400 samples per class per year, sampled with a fixed seed.
 - Training samples (features, label, year, area) are written to `data/demo/<county>/` so the
   hosted app can run without the original maps (Requirement 6.3).

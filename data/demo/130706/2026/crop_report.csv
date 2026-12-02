@@ -1,6 +1,6 @@
 crop,label,sown_area_ha,share_of_sown_area_pct,parcel_count
 winter_wheat,Winter wheat,0.00,0.00,0
 summer_maize,Summer maize (after wheat),0.00,0.00,0
-single_season_maize,Single-season maize,239.00,7.58,87
-other_crops,Other crops,2914.30,92.42,882
-total,Total sown area,3153.30,100.00,969
+single_season_maize,Single-season maize,913.50,30.24,200
+other_crops,Other crops,2107.60,69.76,744
+total,Total sown area,3021.10,100.00,944

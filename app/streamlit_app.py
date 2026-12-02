@@ -17,14 +17,22 @@ from frankenfields.config import (DEMO_DIR, MONTH_NAMES, MONTHS, NON_CROPLAND, P
                                   REPORT_PATTERNS, Params, Settings)
 from frankenfields import store
 
-st.set_page_config(page_title="FrankenFields", page_icon=":ear_of_rice:", layout="wide")
+st.set_page_config(page_title="FrankenFields", page_icon=":material/grid_view:", layout="wide")
 
 ICONS = {"info": ":material/info:", "ok": ":material/check_circle:", "warn": ":material/warning:", "error": ":material/error:"}
 CSS = """
 <style>
-div[data-testid="stMetricValue"] {font-size: 1.55rem;}
-.ff-legend span {display:inline-block; width:12px; height:12px; border-radius:2px; margin:0 6px 0 14px; vertical-align:middle;}
-.ff-tag {font-size:0.8rem; padding:2px 8px; border-radius:10px; background:#24302a; color:#b8f2a0; margin-right:6px;}
+.block-container {padding-top: 2.2rem; max-width: 1480px;}
+h1, h2, h3, h4 {font-weight: 600; letter-spacing: -0.01em; color: #1F2328;}
+div[data-testid="stMetric"] {background: #F7F8FA; border: 1px solid #E3E5E8; border-radius: 6px; padding: 12px 16px;}
+div[data-testid="stMetricLabel"] p {color: #5A6270; font-size: 0.85rem;}
+div[data-testid="stMetricValue"] {font-size: 1.45rem; font-weight: 600; color: #1F2328;}
+.ff-sub {color: #5A6270; margin: -0.4rem 0 0.8rem 0;}
+.ff-legend {color: #3A404A; font-size: 0.85rem;}
+.ff-legend span {display:inline-block; width:11px; height:11px; border-radius:2px; margin:0 6px 0 14px; vertical-align:middle;}
+.ff-tag {font-size:0.78rem; padding:2px 9px; border-radius:4px; background:#EEF0F3; color:#3A404A;
+         border:1px solid #E3E5E8; margin-right:6px;}
+section[data-testid="stSidebar"] {border-right: 1px solid #E3E5E8;}
 </style>
 """
 st.markdown(CSS, unsafe_allow_html=True)
@@ -74,7 +82,7 @@ def boundary_layer(code: str):
         return None
     gj = json.loads(path.read_text())
     gj["features"] = [f for f in gj["features"] if str(f["properties"]["code"]) == str(code)]
-    return pdk.Layer("GeoJsonLayer", id="county", data=gj, stroked=True, filled=False, get_line_color=[240, 240, 240, 220],
+    return pdk.Layer("GeoJsonLayer", id="county", data=gj, stroked=True, filled=False, get_line_color=[60, 64, 72, 230],
                      line_width_min_pixels=2)
 
 
@@ -88,11 +96,10 @@ def ndvi_chart(info: dict) -> alt.Chart:
     curve = pd.DataFrame({"month": list(info["monthly_ndvi"].keys()), "NDVI": list(info["monthly_ndvi"].values())})
     x = alt.X("month:O", scale=alt.Scale(domain=order), sort=order, title=None, axis=alt.Axis(labelAngle=0))
     seasons = pd.DataFrame([{"month": "Mar", "end": "Jun", "label": "wheat"}, {"month": "Jul", "end": "Sep", "label": "maize"}])
-    band = alt.Chart(seasons).mark_rect(opacity=0.10, color="#e9c46a").encode(x=x, x2="end:O")
-    tag = alt.Chart(seasons).mark_text(dy=-95, color="#b9b09a", fontSize=11).encode(x=x, text="label:N")
-    line = alt.Chart(curve).mark_line(point=True, color="#9be15d", strokeWidth=3).encode(
+    band = alt.Chart(seasons).mark_rect(opacity=0.35, color="#E9EBEF").encode(x=x, x2="end:O")
+    line = alt.Chart(curve).mark_line(point=True, color="#3B5B7A", strokeWidth=2.5).encode(
         x=x, y=alt.Y("NDVI:Q", scale=alt.Scale(domain=[-0.1, 1.0])), tooltip=["month", alt.Tooltip("NDVI:Q", format=".2f")])
-    return (band + tag + line).properties(height=230, title="Monthly NDVI (greenest clear observation)")
+    return (band + line).properties(height=230, title="Monthly NDVI")
 
 
 def prob_chart(info: dict) -> alt.Chart:
@@ -108,7 +115,8 @@ def prob_chart(info: dict) -> alt.Chart:
 # ---------------------------------------------------------------- sidebar
 runs = runs_index()
 st.sidebar.title("FrankenFields")
-st.sidebar.caption("Old crop maps + free satellites + a foundation model, stitched into a planting-structure agent.")
+st.sidebar.caption("Planting-structure reports for Hebei counties from Sentinel-2 imagery, "
+                   "historical crop maps and a tabular foundation model.")
 if runs.empty:
     st.error("No analysis results found. Run `frankenfields run --county 130182 --year 2026` first.")
     st.stop()
@@ -121,10 +129,45 @@ threshold = st.sidebar.slider("Confidence threshold", 0.40, 0.95, 0.60, 0.05,
                               help="Parcels whose best class probability is below this are reported as unclassified.")
 show_ndvi = st.sidebar.toggle("Show Sentinel-2 NDVI (Apr / Jun / Aug as RGB)", value=False)
 
+with st.sidebar.expander("Run a live analysis", icon=":material/satellite_alt:"):
+    st.caption("Streams Sentinel-2 from the public Earth Search catalog, segments parcels and classifies them. "
+               "Takes a few minutes per county.")
+    from frankenfields.regions import load_counties
+
+    try:
+        all_c = load_counties(Settings.load())
+    except FileNotFoundError:
+        all_c = None
+    if all_c is not None and len(all_c):
+        opts = {r.code: f"{r.name_en} ({r.city_en})" for r in all_c.sort_values("name_en").itertuples()}
+        live_code = st.selectbox("County to analyse", list(opts), format_func=lambda c: opts[c], key="live_code",
+                                 index=list(opts).index(code) if code in opts else 0)
+        live_year = st.number_input("Season", min_value=2019, max_value=2026, value=2026, step=1, key="live_year")
+        fast = st.toggle("Fast model (gradient boosting instead of TabPFN)", value=False)
+        if st.button("Run analysis", type="primary", use_container_width=True):
+            from frankenfields.pipeline import run_analysis
+
+            with st.status("Agent at work...", expanded=True) as status:
+                def show(e):
+                    status.write(f"{ICONS[e.status]} **{e.step}** {e.message}")
+                try:
+                    run_analysis(live_code, int(live_year), Params(threshold=float(threshold)), Settings.load(), on_event=show,
+                                 prefer="hgb" if fast else "tabpfn", inspect=False)
+                    status.update(label="Analysis finished", state="complete")
+                    runs_index.clear()
+                    load_run_cached.clear()
+                    run_for.clear()
+                    map_features.clear()
+                except Exception as exc:  # noqa: BLE001 - show the reason instead of failing silently
+                    status.update(label=f"Analysis failed: {exc}", state="error")
+            st.info("Select the county and season above to view the new run.")
+
 parcels, patterns, crops, log, meta, county = run_for(code, int(season), float(threshold))
 
 # ---------------------------------------------------------------- header
-st.markdown(f"## {county['name']} · {county['city']} · season {season}")
+st.markdown(f"## {county['name']}")
+st.markdown(f'<div class="ff-sub">{county["city"]} prefecture, Hebei · {season} season planting-structure report</div>',
+            unsafe_allow_html=True)
 st.markdown(f'<span class="ff-tag">{county["zone"]}</span><span class="ff-tag">{meta.get("model", "")}</span>'
             f'<span class="ff-tag">{len(parcels):,} parcels</span><span class="ff-tag">Sentinel-2 L2A, 10 m</span>',
             unsafe_allow_html=True)
@@ -150,12 +193,12 @@ with tab_map:
             layers.append(ov)
         layers.append(pdk.Layer("GeoJsonLayer", id="parcels", data=feats, pickable=True, stroked=False, filled=True,
                                 get_fill_color="properties.color", opacity=0.35 if show_ndvi else 0.85,
-                                auto_highlight=True, highlight_color=[255, 255, 255, 160]))
+                                auto_highlight=True, highlight_color=[31, 35, 40, 120]))
         if bl := boundary_layer(code):
             layers.append(bl)
         cx, cy = parcels.geometry.union_all().centroid.coords[0] if len(parcels) < 2000 else (
             float(parcels.geometry.centroid.x.median()), float(parcels.geometry.centroid.y.median()))
-        deck = pdk.Deck(layers=layers, map_style="dark_no_labels", initial_view_state=pdk.ViewState(longitude=cx, latitude=cy, zoom=10.6),
+        deck = pdk.Deck(layers=layers, map_style="light_no_labels", initial_view_state=pdk.ViewState(longitude=cx, latitude=cy, zoom=10.6),
                         tooltip={"html": "<b>Parcel {parcel_id}</b><br/>{label}<br/>confidence {conf_pct}%<br/>{area} ha"})
         event = st.pydeck_chart(deck, height=620, on_select="rerun", selection_mode="single-object", key=f"map_{code}_{season}")
         st.markdown(legend_html(), unsafe_allow_html=True)
@@ -178,6 +221,7 @@ with tab_map:
             st.markdown(f"**{info['pattern_label']}**  ·  {info['area_ha']:.2f} ha  ·  "
                         + (f"confidence {100 * info['confidence']:.0f}%" if info["confidence"] is not None else "not cropland"))
             st.altair_chart(ndvi_chart(info), use_container_width=True)
+            st.caption("Shaded: winter wheat season (Mar-Jun) and maize season (Jul-Sep).")
             if info["confidence"] is not None:
                 st.altair_chart(prob_chart(info), use_container_width=True)
             st.caption(f"Centroid {info['centroid_lon_lat'][1]:.5f} N, {info['centroid_lon_lat'][0]:.5f} E · "
@@ -233,8 +277,8 @@ with tab_val:
         cmd = pd.DataFrame(cm["rows_reference_cols_predicted"], index=cm["labels"], columns=cm["labels"])
         long = cmd.reset_index(names="reference").melt(id_vars="reference", var_name="predicted", value_name="parcels")
         heat = alt.Chart(long).mark_rect().encode(x=alt.X("predicted:N", sort=cm["labels"]), y=alt.Y("reference:N", sort=cm["labels"]),
-                                                  color=alt.Color("parcels:Q", scale=alt.Scale(scheme="greens")), tooltip=["reference", "predicted", "parcels"])
-        text = alt.Chart(long).mark_text(color="black").encode(x=alt.X("predicted:N", sort=cm["labels"]), y=alt.Y("reference:N", sort=cm["labels"]), text="parcels:Q")
+                                                  color=alt.Color("parcels:Q", scale=alt.Scale(scheme="blues")), tooltip=["reference", "predicted", "parcels"])
+        text = alt.Chart(long).mark_text(color="#1F2328").encode(x=alt.X("predicted:N", sort=cm["labels"]), y=alt.Y("reference:N", sort=cm["labels"]), text="parcels:Q")
         a, b = st.columns([1.2, 1])
         a.altair_chart((heat + text).properties(height=260, title="Confusion matrix (parcels)"), use_container_width=True)
         b.markdown("Per-class F1")
@@ -259,6 +303,17 @@ with tab_data:
     tr = meta.get("training", {})
     st.write(f"{tr.get('size', 0):,} weak-labelled parcels from the {', '.join(map(str, tr.get('years', [])))} crop maps: "
              + ", ".join(f"{PATTERN_LABELS.get(k, k)} {v}" for k, v in tr.get("counts", {}).items()))
+    stats_path = DEMO_DIR / "hebei_county_map_stats_2020.csv"
+    if stats_path.exists():
+        st.markdown("#### Why cropping patterns: Hebei in the 2020 crop maps")
+        z = pd.read_csv(stats_path, dtype={"code": str}).groupby("zone_name")[["wheat_ha", "maize_ha", "wheat_and_maize_ha"]].sum()
+        z["maize after wheat (%)"] = (100 * z["wheat_and_maize_ha"] / z["maize_ha"]).round(1)
+        tot = z.sum(numeric_only=True)
+        st.write(f"Across Hebei the 2020 maps show {tot.wheat_ha / 1e6:.2f} Mha of winter wheat and {tot.maize_ha / 1e6:.2f} Mha "
+                 f"of maize; {100 * tot.wheat_and_maize_ha / tot.wheat_ha:.0f}% of the wheat area also carried maize the same year. "
+                 "A wheat-or-maize label per field would be wrong for most of the plain.")
+        st.dataframe((z / [1000, 1000, 1000, 1]).rename(columns={"wheat_ha": "wheat (kha)", "maize_ha": "maize (kha)",
+                     "wheat_and_maize_ha": "wheat and maize (kha)"}).round(1), use_container_width=True)
     st.markdown("#### Sources")
     for k2, v2 in meta.get("sources", {}).items():
         st.markdown(f"- **{k2}**: {v2}")

@@ -29,13 +29,13 @@ PATTERN_LABELS = {
     NON_CROPLAND: "Non-cropland",
 }
 
-PATTERN_COLORS = {  # RGB
-    "wheat_maize": (233, 196, 106),
-    "maize_single": (42, 157, 143),
-    "wheat_single": (244, 162, 97),
-    "other_crop": (131, 105, 203),
-    UNCLASSIFIED: (230, 57, 70),
-    NON_CROPLAND: (90, 90, 90),
+PATTERN_COLORS = {  # RGB, muted and colour-blind safe
+    "wheat_maize": (201, 163, 92),
+    "maize_single": (92, 140, 122),
+    "wheat_single": (184, 120, 98),
+    "other_crop": (122, 132, 166),
+    UNCLASSIFIED: (200, 200, 200),
+    NON_CROPLAND: (150, 150, 150),
 }
 
 # Crops in the sown-area table and the patterns that contribute to each crop.
@@ -101,7 +101,7 @@ class Params:
     max_per_class: int = 400
     workers: int = 16
     seed: int = 0
-    model: str = "seasonal"  # "seasonal" (winter + summer decisions) or "4class"
+    model: str = "4class"  # "seasonal" (winter + summer decisions) or "4class"
     feature_set: str = "raw+anom"  # see features.FEATURE_SETS
 
 

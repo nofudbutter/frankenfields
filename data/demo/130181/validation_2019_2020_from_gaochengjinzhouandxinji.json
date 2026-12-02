@@ -5,23 +5,23 @@
  },
  "train_year": 2019,
  "test_year": 2020,
- "trained_on": "Gaocheng City",
+ "trained_on": "Gaocheng, Jinzhou and Xinji",
  "model": "TabPFN 2.2.1 (n_estimators=4, mps)",
  "train_counts": {
-  "wheat_maize": 400,
-  "wheat_single": 400,
-  "other_crop": 400,
-  "maize_single": 123
+  "wheat_maize": 1200,
+  "other_crop": 1200,
+  "maize_single": 309,
+  "wheat_single": 43
  },
  "reference_parcels": 12895,
- "overall_accuracy": 0.3463,
- "kappa": 0.114,
- "macro_f1": 0.4267,
+ "overall_accuracy": 0.8767,
+ "kappa": 0.5695,
+ "macro_f1": 0.5595,
  "per_class_f1": {
-  "wheat_maize": 0.4497,
-  "maize_single": 0.5952,
-  "wheat_single": 0.0666,
-  "other_crop": 0.5953
+  "wheat_maize": 0.9533,
+  "maize_single": 0.5691,
+  "wheat_single": 0.1574,
+  "other_crop": 0.5582
  },
  "per_class_support": {
   "wheat_maize": 10918,
@@ -38,51 +38,51 @@
   ],
   "rows_reference_cols_predicted": [
    [
-    3217,
-    30,
-    7226,
-    445
+    10314,
+    63,
+    102,
+    439
    ],
    [
-    5,
-    261,
     28,
-    146
-   ],
-   [
-    167,
-    1,
-    273,
-    235
-   ],
-   [
+    280,
     0,
-    145,
+    132
+   ],
+   [
+    377,
+    2,
+    68,
+    229
+   ],
+   [
     1,
-    715
+    199,
+    18,
+    643
    ]
   ]
  },
  "thresholded": {
   "threshold": 0.6,
-  "unclassified_share": 0.0479,
-  "accuracy_on_classified": 0.346
+  "unclassified_share": 0.0263,
+  "accuracy_on_classified": 0.8897
  },
  "high_confidence_reference": {
   "description": "parcels where the maps are pure AND the test-season NDVI follows the crop calendar",
-  "parcels": 12551,
-  "overall_accuracy": 0.355,
-  "macro_f1": 0.4844,
+  "parcels": 11928,
+  "overall_accuracy": 0.943,
+  "macro_f1": 0.6961,
   "per_class_f1": {
-   "wheat_maize": 0.4549,
-   "maize_single": 0.7452,
-   "wheat_single": 0.0669,
-   "other_crop": 0.6707
+   "wheat_maize": 0.9788,
+   "maize_single": 0.7089,
+   "wheat_single": 0.4108,
+   "other_crop": 0.6859
   },
   "per_class_support": {
    "wheat_maize": 10749,
    "maize_single": 280,
-   "wheat_single": 661,
+   "wheat_single": 38,
    "other_crop": 861
   },
   "confusion_matrix": {
@@ -94,28 +94,28 @@
    ],
    "rows_reference_cols_predicted": [
     [
-     3214,
+     10304,
+     0,
+     91,
+     354
+    ],
+    [
+     0,
+     263,
+     0,
+     17
+    ],
+    [
+     0,
+     0,
+     38,
+     0
+    ],
+    [
      1,
-     7226,
-     308
-    ],
-    [
-     0,
-     253,
-     0,
-     27
-    ],
-    [
-     167,
-     0,
-     273,
-     221
-    ],
-    [
-     0,
-     145,
-     1,
-     715
+     199,
+     18,
+     643
     ]
    ]
   }
@@ -124,20 +124,20 @@
   {
    "crop": "winter_wheat",
    "map_ha": 54328.58,
-   "predicted_ha": 49076.36,
-   "difference_pct": -9.67
+   "predicted_ha": 48089.48,
+   "difference_pct": -11.48
   },
   {
    "crop": "maize",
    "map_ha": 47506.35,
-   "predicted_ha": 18427.2,
-   "difference_pct": -61.21
+   "predicted_ha": 52611.71,
+   "difference_pct": 10.75
   },
   {
    "crop": "wheat_maize_double_crop",
    "map_ha": 42253.96,
-   "predicted_ha": 14514.14,
-   "difference_pct": -65.65
+   "predicted_ha": 46850.67,
+   "difference_pct": 10.88
   }
  ],
  "caveat": "Reference labels come from the historical 30 m crop maps, which are themselves model products, not field observations. Agreement measures consistency with those maps, not true accuracy."

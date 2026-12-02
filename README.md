@@ -46,15 +46,30 @@ field by 2-3 km, so the agent reads every CRS from the file and says so in its l
    into 20,000-35,000 parcels; ESA WorldCover marks which are cropland.
 4. **Weak labels.** For 2019 and 2020 the historical maps say which parcels were wheat, maize,
    both or neither. Only pure parcels whose NDVI curve matches the crop calendar are kept.
-5. **Classification.** Two TabPFN models make one decision per season: "was there winter wheat?"
-   (March-June) and "was there maize?" (June-September). Their product gives the cropping
-   pattern. A parcel below the confidence threshold is reported as unclassified.
+5. **Classification.** TabPFN assigns each cropland parcel a cropping pattern from its monthly
+   curves and their difference from the county's median curve that season (which makes a model
+   trained on one year usable in another). A parcel below the confidence threshold is reported as
+   unclassified.
 6. **Report.** Sown area per crop (double-cropped land counts for both crops, as in official
    statistics) and land area per pattern. The app renders the same tables it writes to CSV.
 
 ## Results
 
-See the Validation tab in the app and `data/demo/*/validation_*.json`.
+![FrankenFields map view](docs/screenshot_map.png)
+
+Year-out test: trained only on the 2019 maps of three plain counties, predicting 2020, compared
+with the 2020 maps on pure parcels:
+
+| County | Agreement | Kappa | Wheat area vs map | Maize area vs map |
+|---|---|---|---|---|
+| Gaocheng | 84.1% | 0.69 | +1% | +30% |
+| Jinzhou | 88.3% | 0.79 | -17% | +15% |
+| Xinji | 87.7% | 0.57 | -11% | +11% |
+
+The maps are model products, so this measures consistency with them, not field accuracy. Maize
+is over-estimated because a green summer after wheat is read as maize; other summer crops
+(soybean, vegetables) are the main error source. Details: Validation tab and
+`data/demo/*/validation_*.json`.
 
 ## Quick start
 

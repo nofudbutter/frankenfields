@@ -1,6 +1,6 @@
 [
  {
-  "t": "2026-12-02T11:40:22+00:00",
+  "t": "2026-12-02T13:00:45+00:00",
   "step": "start",
   "status": "info",
   "message": "Planting-structure analysis for Xiahuayuan District (Zhangjiakou, North mountains and plateau), season 2026",
@@ -13,7 +13,7 @@
   }
  },
  {
-  "t": "2026-12-02T11:40:25+00:00",
+  "t": "2026-12-02T13:00:50+00:00",
   "step": "inspect",
   "status": "ok",
   "message": "county boundaries: Jidong zone county layer [ESRI Shapefile] Albers equal-area (lon_0=105, lat_1=25, lat_2=48)  - 31 features, Polygon",
@@ -32,7 +32,7 @@
   }
  },
  {
-  "t": "2026-12-02T11:40:25+00:00",
+  "t": "2026-12-02T13:00:50+00:00",
   "step": "inspect",
   "status": "ok",
   "message": "county boundaries: Jidongnan zone county layer [ESRI Shapefile] Albers equal-area (lon_0=105, lat_1=25, lat_2=48)  - 27 features, Polygon",
@@ -51,7 +51,7 @@
   }
  },
  {
-  "t": "2026-12-02T11:40:25+00:00",
+  "t": "2026-12-02T13:00:50+00:00",
   "step": "inspect",
   "status": "ok",
   "message": "county boundaries: Jizhongnan zone county layer [ESRI Shapefile] Albers equal-area (lon_0=105, lat_1=25, lat_2=48)  - 86 features, Polygon",
@@ -70,7 +70,7 @@
   }
  },
  {
-  "t": "2026-12-02T11:40:25+00:00",
+  "t": "2026-12-02T13:00:50+00:00",
   "step": "inspect",
   "status": "ok",
   "message": "county boundaries: Jibei zone county layer [ESRI Shapefile] Albers equal-area (lon_0=105, lat_1=25, lat_2=48)  - 28 features, Polygon",
@@ -89,7 +89,7 @@
   }
  },
  {
-  "t": "2026-12-02T11:40:25+00:00",
+  "t": "2026-12-02T13:00:50+00:00",
   "step": "inspect",
   "status": "warn",
   "message": "winter wheat map 2019: China_wheat_classifyMap-2019.tif [GeoTIFF in ZIP] Albers equal-area (lon_0=105, lat_1=25, lat_2=47) 30 m - 139955x90252 px, uint8, nodata=None; CRS differs from the boundaries (lat_2 47 vs 48); will reproject explicitly",
@@ -108,7 +108,7 @@
   }
  },
  {
-  "t": "2026-12-02T11:40:25+00:00",
+  "t": "2026-12-02T13:00:50+00:00",
   "step": "inspect",
   "status": "warn",
   "message": "winter wheat map 2020: China_wheat_classifyMap-2020-8province.tif [GeoTIFF in ZIP] Albers equal-area (lon_0=105, lat_1=25, lat_2=47) 30 m - 50935x52671 px, uint8, nodata=None; CRS differs from the boundaries (lat_2 47 vs 48); will reproject explicitly",
@@ -127,7 +127,7 @@
   }
  },
  {
-  "t": "2026-12-02T11:40:25+00:00",
+  "t": "2026-12-02T13:00:50+00:00",
   "step": "inspect",
   "status": "warn",
   "message": "maize map 2019: classified-2019-Hebei-maize-ALBERS-v11.1.tif [GeoTIFF] Albers equal-area (lon_0=105, lat_1=25, lat_2=47) 30 m - 20825x26644 px, uint8, nodata=None; CRS differs from the boundaries (lat_2 47 vs 48); will reproject explicitly",
@@ -146,7 +146,7 @@
   }
  },
  {
-  "t": "2026-12-02T11:40:25+00:00",
+  "t": "2026-12-02T13:00:50+00:00",
   "step": "inspect",
   "status": "warn",
   "message": "maize map 2020: classified-2020-Hebei-maize-ALBERS-v11.1.tif [GeoTIFF] Albers equal-area (lon_0=105, lat_1=25, lat_2=47) 30 m - 20825x26644 px, uint8, nodata=None; CRS differs from the boundaries (lat_2 47 vs 48); will reproject explicitly",
@@ -165,7 +165,7 @@
   }
  },
  {
-  "t": "2026-12-02T11:40:25+00:00",
+  "t": "2026-12-02T13:00:50+00:00",
   "step": "inspect",
   "status": "ok",
   "message": "imagery: Sentinel-2 L2A [STAC API + Cloud-Optimized GeoTIFF] UTM (per MGRS tile) 10 m (red, nir), 20 m (swir16, scl) - catalog reachable",
@@ -184,7 +184,7 @@
   }
  },
  {
-  "t": "2026-12-02T11:40:25+00:00",
+  "t": "2026-12-02T13:00:50+00:00",
   "step": "inspect",
   "status": "ok",
   "message": "cropland mask: WorldCover N39E114 [Cloud-Optimized GeoTIFF] EPSG:4326 WGS 84 0.000083 deg - 36000x36000 px, uint8, nodata=0.0",
@@ -203,7 +203,7 @@
   }
  },
  {
-  "t": "2026-12-02T11:40:25+00:00",
+  "t": "2026-12-02T13:00:50+00:00",
   "step": "grid",
   "status": "info",
   "message": "Run grid EPSG:32650 at 10 m, 3252 x 2664 px (431 km2 inside the county)",
@@ -222,16 +222,16 @@
   }
  },
  {
-  "t": "2026-12-02T11:40:26+00:00",
+  "t": "2026-12-02T13:00:51+00:00",
   "step": "imagery",
   "status": "ok",
   "message": "Loaded cached composites for 2026 (s2_130706_2026_10m.npz)",
   "details": {
-   "cache": "/Users/Admin/Desktop/frankenfields/cache/s2_130706_2026_10m.npz"
+   "cache": "cache/s2_130706_2026_10m.npz"
   }
  },
  {
-  "t": "2026-12-02T11:40:26+00:00",
+  "t": "2026-12-02T13:00:51+00:00",
   "step": "imagery",
   "status": "info",
   "message": "Share of county pixels with a clear observation per month",
@@ -248,14 +248,14 @@
   }
  },
  {
-  "t": "2026-12-02T11:40:26+00:00",
+  "t": "2026-12-02T13:00:51+00:00",
   "step": "cropland",
   "status": "ok",
   "message": "Loaded cached ESA WorldCover 2021 classes for the grid",
   "details": {}
  },
  {
-  "t": "2026-12-02T11:40:48+00:00",
+  "t": "2026-12-02T13:01:13+00:00",
   "step": "parcels",
   "status": "ok",
   "message": "Segmented the county into 7,961 parcels (Felzenszwalb, min 0.3 ha)",
@@ -268,61 +268,61 @@
   }
  },
  {
-  "t": "2026-12-02T11:40:52+00:00",
+  "t": "2026-12-02T13:01:16+00:00",
   "step": "cropland",
   "status": "ok",
   "message": "997 of 7,961 parcels are cropland (>= 50% WorldCover cropland), 3,230 ha",
   "details": {
    "cropland_parcels": 997,
    "cropland_ha": 3230.289766900354,
-   "seconds": 26.1
+   "seconds": 25.7
   }
  },
  {
-  "t": "2026-12-02T11:40:52+00:00",
+  "t": "2026-12-02T13:01:16+00:00",
   "step": "labels",
   "status": "ok",
-  "message": "Using 2,000 training parcels supplied by the caller",
+  "message": "Using 1,611 training parcels supplied by the caller",
   "details": {
    "wheat_maize": 500,
    "maize_single": 500,
-   "wheat_single": 500,
-   "other_crop": 500
+   "other_crop": 500,
+   "wheat_single": 111
   }
  },
  {
-  "t": "2026-12-02T11:40:58+00:00",
+  "t": "2026-12-02T13:01:26+00:00",
   "step": "classify",
   "status": "ok",
-  "message": "TabPFN 2.2.1 (n_estimators=4, mps) classified 997 cropland parcels in 7 s; 28 below the 0.60 confidence threshold are marked unclassified",
+  "message": "TabPFN 2.2.1 (n_estimators=4, mps) classified 997 cropland parcels in 10 s; 53 below the 0.60 confidence threshold are marked unclassified",
   "details": {
    "model": "TabPFN 2.2.1 (n_estimators=4, mps)",
    "parcels": 997,
-   "unclassified": 28,
+   "unclassified": 53,
    "threshold": 0.6,
-   "train_size": 2000,
+   "train_size": 1611,
    "train_counts": {
     "wheat_maize": 500,
     "maize_single": 500,
-    "wheat_single": 500,
-    "other_crop": 500
+    "other_crop": 500,
+    "wheat_single": 111
    }
   }
  },
  {
-  "t": "2026-12-02T11:40:58+00:00",
+  "t": "2026-12-02T13:01:26+00:00",
   "step": "report",
   "status": "ok",
-  "message": "Winter wheat 0 ha, maize 239 ha (summer + single-season) on 3,230 ha of cropland",
+  "message": "Winter wheat 0 ha, maize 914 ha (summer + single-season) on 3,230 ha of cropland",
   "details": {}
  },
  {
-  "t": "2026-12-02T11:40:58+00:00",
+  "t": "2026-12-02T13:01:26+00:00",
   "step": "done",
   "status": "ok",
-  "message": "Finished in 36 s; outputs in 2026/",
+  "message": "Finished in 41 s; outputs in 2026/",
   "details": {
-   "run_dir": "/Users/Admin/Desktop/frankenfields/data/demo/130706/2026"
+   "run_dir": "data/demo/130706/2026"
   }
  }
 ]

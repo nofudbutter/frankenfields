@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 STATUSES = ("info", "ok", "warn", "error")
+_ROOT = str(Path(__file__).resolve().parents[2])
 
 
 @dataclass
@@ -31,7 +32,7 @@ class RunLog:
     def event(self, step: str, status: str, message: str, **details: Any) -> Event:
         if status not in STATUSES:
             raise ValueError(f"unknown status {status!r}")
-        ev = Event(datetime.now(timezone.utc).isoformat(timespec="seconds"), step, status, message, _jsonable(details))
+        ev = Event(datetime.now(timezone.utc).isoformat(timespec="seconds"), step, status, _jsonable(message), _jsonable(details))
         self.events.append(ev)
         if self.on_event:
             self.on_event(ev)
@@ -76,7 +77,9 @@ def _jsonable(obj: Any) -> Any:
         return {str(k): _jsonable(v) for k, v in obj.items()}
     if isinstance(obj, (list, tuple)):
         return [_jsonable(v) for v in obj]
-    if isinstance(obj, (str, int, float, bool)) or obj is None:
+    if isinstance(obj, str):
+        return obj.replace(_ROOT + "/", "")
+    if isinstance(obj, (int, float, bool)) or obj is None:
         return obj
     if hasattr(obj, "item"):
         try:

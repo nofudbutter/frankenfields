@@ -22,7 +22,7 @@ a test:
 | Earth Search lists a -0.1 reflectance offset for scenes it has already harmonized; applying it gave NDVI > 1 over wheat (found by comparing paired `_0_`/`_1_` items of the same date) | Requirement 1.4 rewritten: apply the offset exactly once and trust the catalog flag; test `test_scale_offset_rules` |
 | Some 2019 dates are hazy but not flagged by the scene classification (red DN > 1200 over green wheat) | Design: maximum-NDVI monthly composites instead of medians; test `test_max_ndvi_composite_skips_hazy_and_missing` |
 | Segmentation at scale 60 split strip fields into slivers; 300+ merged strips with different crops (side-by-side images) | Design: Felzenszwalb scale 150 |
-| A single 4-class model trained on 2019 confused summer maize with other summer crops when predicting 2020 in a neighbouring county | Design: one decision per season (winter wheat model on March-June, maize model on June-September), validated year-out and county-out |
+| Year-out validation collapsed in one county (agreement 0.35): parcels the maize map called "wheat only" were green all summer, i.e. map errors used as labels | Design: "wheat only" labels must have a bare summer; features relative to the county-season median; a per-season two-model variant was tested and dropped. Agreement became 0.84-0.88 in all three counties |
 
 ## 2. Steering
 

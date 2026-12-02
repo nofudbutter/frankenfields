@@ -24,7 +24,9 @@
   "other_absent": 0.05,
   "max_per_class": 400,
   "workers": 16,
-  "seed": 0
+  "seed": 0,
+  "model": "4class",
+  "feature_set": "raw+anom"
  },
  "model": "TabPFN 2.2.1 (n_estimators=4, mps)",
  "scenes": {
@@ -304,18 +306,18 @@
   "width": 3205,
   "height": 5478
  },
- "seconds": 131.1,
+ "seconds": 176.0,
  "training": {
   "years": [
    2019,
    2020
   ],
-  "size": 2000,
+  "size": 1611,
   "counts": {
    "wheat_maize": 500,
    "maize_single": 500,
-   "wheat_single": 500,
-   "other_crop": 500
+   "other_crop": 500,
+   "wheat_single": 111
   }
  },
  "sources": {

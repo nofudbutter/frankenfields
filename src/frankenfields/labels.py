@@ -63,7 +63,8 @@ def weak_labels(fr: pd.DataFrame, feats: pd.DataFrame, is_cropland: pd.Series, p
     lab = pd.Series(np.nan, index=fr.index, dtype=object)
     lab[(w >= hi) & (m >= hi) & (spring >= 0.5) & (summer >= 0.5)] = "wheat_maize"
     lab[(m >= hi) & (w <= lo) & (summer >= 0.5) & (spring < 0.4)] = "maize_single"
-    lab[(w >= hi) & (m <= lo) & (spring >= 0.5)] = "wheat_single"
+    # "wheat only" must also look bare in summer: a green summer means the maize map missed the maize
+    lab[(w >= hi) & (m <= lo) & (spring >= 0.5) & (summer < 0.6)] = "wheat_single"
     lab[(w <= params.other_absent) & (m <= params.other_absent)] = "other_crop"
     lab[~is_cropland.reindex(fr.index).fillna(False).astype(bool)] = np.nan
     return lab

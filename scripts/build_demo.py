@@ -19,7 +19,7 @@ from frankenfields.regions import export_demo_boundaries, get_county
 from frankenfields.runlog import RunLog
 from frankenfields.validate import cross_year
 
-TRAINING_YEARS = {"130182": (2019, 2020), "130183": (2020,), "130181": (2020,), "130706": (2020,)}
+TRAINING_YEARS = {"130182": (2019, 2020), "130183": (2019, 2020), "130181": (2019, 2020), "130706": (2020,)}
 POOL_PER_CLASS = 500
 
 
@@ -74,11 +74,11 @@ def main():
     print(f"== pool: {len(pool)} parcels", pool.groupby(["label"]).size().to_dict(), flush=True)
 
     if not args.skip_validation:
-        print("== validation: Gaocheng 2019 -> 2020", flush=True)
-        cross_year("130182", 2019, 2020, p, s, RunLog(say), train=frames["130182"])
-        for code in ("130183", "130181"):
-            print(f"== validation: Gaocheng 2019 maps -> {code} 2020", flush=True)
-            cross_year(code, 2019, 2020, p, s, RunLog(say), train=frames["130182"], train_from="Gaocheng City")
+        plain = ["130182", "130183", "130181"]
+        train19 = pd.concat([frames[c][frames[c]["year"] == 2019] for c in plain], ignore_index=True)
+        for code in plain:
+            print(f"== validation: 2019 maps of the three plain counties -> {code} 2020", flush=True)
+            cross_year(code, 2019, 2020, p, s, RunLog(say), train=train19, train_from="Gaocheng, Jinzhou and Xinji")
 
     for code in codes:
         print(f"== run {code} {args.target}", flush=True)
