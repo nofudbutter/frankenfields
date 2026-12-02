@@ -7,12 +7,15 @@ from __future__ import annotations
 
 import json
 
-from mcp.server.fastmcp import FastMCP
+try:  # MCP Python SDK 2.x
+    from mcp.server.mcpserver import MCPServer as _Server
+except ImportError:  # 1.x
+    from mcp.server.fastmcp import FastMCP as _Server
 
 from .config import DEMO_COUNTIES, DEMO_DIR, Params, Settings
 from . import store
 
-mcp = FastMCP("frankenfields")
+mcp = _Server("frankenfields", instructions="Planting-structure reports (winter wheat, maize) for Hebei counties from Sentinel-2 imagery.")
 
 
 @mcp.tool()

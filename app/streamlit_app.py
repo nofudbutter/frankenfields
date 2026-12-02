@@ -33,6 +33,8 @@ div[data-testid="stMetricValue"] {font-size: 1.45rem; font-weight: 600; color: #
 .ff-tag {font-size:0.78rem; padding:2px 9px; border-radius:4px; background:#EEF0F3; color:#3A404A;
          border:1px solid #E3E5E8; margin-right:6px;}
 section[data-testid="stSidebar"] {border-right: 1px solid #E3E5E8;}
+[data-stale="true"] {opacity: 1 !important; transition: none !important;}
+div[data-testid="stStatusWidget"] {visibility: hidden;}
 </style>
 """
 st.markdown(CSS, unsafe_allow_html=True)
@@ -73,7 +75,7 @@ def overlay_layer(code: str, season: int):
         return None
     b = json.loads(meta.read_text())["bounds"]
     uri = "data:image/png;base64," + base64.b64encode(png.read_bytes()).decode()
-    return pdk.Layer("BitmapLayer", id="ndvi", image=uri, bounds=[[b[0], b[1]], [b[0], b[3]], [b[2], b[3]], [b[2], b[1]]], opacity=0.9)
+    return pdk.Layer("BitmapLayer", id="ndvi", image=pdk.types.String(uri), bounds=[[b[0], b[1]], [b[0], b[3]], [b[2], b[3]], [b[2], b[1]]], opacity=0.9)
 
 
 def boundary_layer(code: str):

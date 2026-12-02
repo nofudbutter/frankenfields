@@ -10,7 +10,7 @@ after wheat, single-season maize or something else, and returns sown areas, shar
 counts as CSV, with a map behind every number.
 
 - Live app: _(link added at submission)_
-- Demo video (under 3 minutes): _(link added at submission)_
+- Demo video (2:01): [docs/demo/frankenfields_demo.mp4](docs/demo/frankenfields_demo.mp4) (YouTube link added at submission)
 - How Kiro was used: [docs/KIRO.md](docs/KIRO.md)
 
 ## Why
@@ -72,6 +72,13 @@ is over-estimated because a green summer after wheat is read as maize; other sum
 `data/demo/*/validation_*.json`.
 
 ## Quick start
+
+**One click:** download or clone the repo, then double-click `FrankenFields.command` (macOS),
+or run `./run_app.sh` (macOS/Linux) or `run_app.bat` (Windows). The first start installs Python
+3.12 and the dependencies with `uv` (a few minutes); after that the app opens in your browser.
+**Docker:** `docker build -t frankenfields . && docker run -p 7860:7860 frankenfields`.
+
+**Manual:**
 
 ```bash
 git clone https://github.com/nofudbutter/frankenfields && cd frankenfields
