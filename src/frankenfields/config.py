@@ -89,9 +89,9 @@ class Params:
     resolution: float = 10.0
     max_cloud: float = 60.0
     dates_per_month: int = 3
-    seg_scale: float = 60.0
+    seg_scale: float = 150.0
     seg_sigma: float = 0.5
-    seg_min_size: int = 30
+    seg_min_size: int = 50
     min_parcel_ha: float = 0.3
     cropland_min_frac: float = 0.5
     threshold: float = 0.6

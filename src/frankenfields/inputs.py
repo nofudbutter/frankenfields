@@ -9,6 +9,7 @@ from pathlib import Path
 import pyogrio
 import rasterio
 import requests
+from pypinyin import lazy_pinyin
 from pyproj import CRS, Transformer
 
 from .config import Settings
@@ -20,6 +21,28 @@ SHAPEFILE_SIDECARS = (".shx", ".dbf", ".prj")
 UNSUPPORTED_ARCHIVES = {".rar": "RAR archives cannot be read directly; extract first, e.g. `bsdtar -xf <file>.rar`",
                         ".7z": "7z archives cannot be read directly; extract first",
                         ".gdb": "Esri File Geodatabase is not a supported input for this pipeline"}
+
+
+def _ascii_segment(seg: str) -> str:
+    if seg.isascii():
+        return seg
+    out = "".join(lazy_pinyin(seg))
+    return out[:1].upper() + out[1:]
+
+
+def display_path(path: str | Path, settings: Settings) -> str:
+    """Path relative to the configured data root, transliterated to ASCII (no local user paths)."""
+    p = str(path)
+    if p.startswith(("http://", "https://")):
+        return p
+    p = p.replace("/vsizip/", "")
+    for key, root in (("boundary_dir", settings.boundary_dir), ("maize_dir", settings.maize_dir),
+                      ("wheat_zip", settings.wheat_zip), ("cache_dir", settings.cache_dir)):
+        if root and p.startswith(str(root)):
+            rel = p[len(str(root)):].strip("/")
+            parts = [key] + [_ascii_segment(x) for x in rel.split("/") if x]
+            return "/".join(parts)
+    return "/".join(_ascii_segment(x) for x in Path(p).parts[-2:])
 
 
 class InputError(Exception):
@@ -49,7 +72,8 @@ def crs_difference(a: CRS, b: CRS) -> str:
     return "; ".join(diffs) or "different definitions"
 
 
-def short_crs(c: CRS) -> str:
+def short_crs(c) -> str:
+    c = CRS.from_user_input(c)
     d = c.to_dict()
     if d.get("proj") == "aea":
         return f"Albers equal-area (lon_0={d.get('lon_0')}, lat_1={d.get('lat_1')}, lat_2={d.get('lat_2')})"
@@ -92,7 +116,7 @@ def inspect_raster(path: str, name: str, role: str, fmt: str, county_bounds, ref
             rec.covers_county = _covers(src.bounds, src.crs, county_bounds) if county_bounds else None
             notes = [f"{src.width}x{src.height} px, {src.dtypes[0]}, nodata={src.nodata}"]
             if ref_crs is not None:
-                diff = crs_difference(src.crs, ref_crs)
+                diff = crs_difference(CRS.from_user_input(src.crs), ref_crs)
                 if diff:
                     rec.status = "warn"
                     notes.append(f"CRS differs from the boundaries ({diff}); will reproject explicitly")
@@ -122,6 +146,7 @@ def inspect_inputs(settings: Settings, county=None, years: tuple[int, ...] = (20
         for shp in all_shp:
             if shp in layers:
                 rec = inspect_shapefile(shp, "county boundaries")
+                rec.name = f"{_ascii_segment(shp.parent.name)} zone county layer"
                 recs.append(rec)
         for shp in all_shp:
             if shp not in layers and any(not shp.with_suffix(e).exists() for e in SHAPEFILE_SIDECARS):
@@ -193,6 +218,8 @@ def inspect_inputs(settings: Settings, county=None, years: tuple[int, ...] = (20
                 recs[-1].covers_county = None  # a county may span several tiles
 
     for r in recs:
+        r.location = display_path(r.location, settings)
+        r.message = r.message.replace(str(settings.boundary_dir or "\0"), "boundary_dir")
         level = {"ok": "ok", "warn": "warn", "error": "error"}[r.status]
         log.event("inspect", level, f"{r.role}: {r.name} [{r.format or 'n/a'}] {r.crs} {r.resolution} - {r.message}".strip(),
                   record=asdict(r))

@@ -62,14 +62,66 @@ class CropModel:
         self.classes_ = [str(c) for c in self.model.classes_]
         return self
 
-    def predict_proba(self, X: pd.DataFrame, batch: int = 2000) -> pd.DataFrame:
+    def predict_proba_raw(self, X: pd.DataFrame, batch: int = 2000) -> pd.DataFrame:
         Xv = X[self.features].to_numpy(dtype=np.float32)
         parts = [self.model.predict_proba(Xv[i:i + batch]) for i in range(0, len(Xv), batch)] or [np.zeros((0, len(self.classes_)))]
-        p = pd.DataFrame(np.vstack(parts), columns=self.classes_, index=X.index)
+        return pd.DataFrame(np.vstack(parts), columns=self.classes_, index=X.index)
+
+    def predict_proba(self, X: pd.DataFrame, batch: int = 2000) -> pd.DataFrame:
+        p = self.predict_proba_raw(X, batch)
         for c in PATTERNS:
             if c not in p:
                 p[c] = 0.0
         return p[PATTERNS]
+
+
+WINTER = ["ndvi_mar", "ndvi_apr", "ndvi_may", "ndvi_jun", "ndmi_mar", "ndmi_apr", "ndmi_may", "ndmi_jun",
+          "ndvi_spring_max", "ndvi_may_minus_jun"]
+SUMMER = ["ndvi_jun", "ndvi_jul", "ndvi_aug", "ndvi_sep", "ndmi_jun", "ndmi_jul", "ndmi_aug", "ndmi_sep",
+          "ndvi_summer_max", "ndvi_aug_minus_jun"]
+HAS_WHEAT = {"wheat_maize": 1, "wheat_single": 1, "maize_single": 0, "other_crop": 0}
+HAS_MAIZE = {"wheat_maize": 1, "maize_single": 1, "wheat_single": 0, "other_crop": 0}
+
+
+class SeasonalModel:
+    """Two independent seasonal decisions combined into a cropping pattern.
+
+    winter model: was there winter wheat? (March-June features only)
+    summer model: was there maize? (June-September features only)
+    p(wheat_maize) = p_w * p_m, p(wheat_single) = p_w * (1 - p_m), and so on. Keeping each
+    decision on its own months stops the model from learning year-specific links between the
+    seasons, which is what broke the single 4-class model across years.
+    """
+
+    def __init__(self, prefer: str = "tabpfn", n_estimators: int = 4, seed: int = 0, device: str | None = None):
+        self.winter = CropModel(prefer, n_estimators, seed, device)
+        self.summer = CropModel(prefer, n_estimators, seed, device)
+        self.features = sorted(set(WINTER) | set(SUMMER))
+        self.classes_ = list(PATTERNS)
+
+    @property
+    def name(self) -> str:
+        return f"Seasonal {self.winter.name}: winter wheat model + summer maize model"
+
+    @property
+    def fallback_reason(self) -> str:
+        return self.winter.fallback_reason or self.summer.fallback_reason
+
+    def fit(self, X: pd.DataFrame, y: pd.Series) -> "SeasonalModel":
+        y = y.astype(str)
+        self.winter.fit(X[WINTER], y.map(HAS_WHEAT).map({1: "wheat", 0: "no_wheat"}))
+        self.summer.fit(X[SUMMER], y.map(HAS_MAIZE).map({1: "maize", 0: "no_maize"}))
+        return self
+
+    def season_proba(self, X: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
+        pw = self.winter.predict_proba_raw(X[WINTER])["wheat"]
+        pm = self.summer.predict_proba_raw(X[SUMMER])["maize"]
+        return pw, pm
+
+    def predict_proba(self, X: pd.DataFrame, batch: int = 2000) -> pd.DataFrame:
+        pw, pm = self.season_proba(X)
+        return pd.DataFrame({"wheat_maize": pw * pm, "maize_single": (1 - pw) * pm,
+                             "wheat_single": pw * (1 - pm), "other_crop": (1 - pw) * (1 - pm)}, index=X.index)[PATTERNS]
 
 
 def apply_threshold(proba: pd.DataFrame, threshold: float) -> tuple[pd.Series, pd.Series]:

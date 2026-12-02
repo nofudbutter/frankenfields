@@ -25,12 +25,24 @@ def test_albers_variants_are_detected_and_matter():
     assert np.hypot(a[0] - b[0], a[1] - b[1]) > 1500
 
 
-def test_scale_offset_from_metadata_and_baseline():
+def test_scale_offset_rules():
     meta = {"raster:bands": [{"scale": 0.0001, "offset": -0.1}]}
-    assert scale_offset(meta, "05.00", "red") == (0.0001, -0.1)
-    assert scale_offset({}, "04.00", "nir") == (0.0001, -0.1)  # missing metadata, new baseline
-    assert scale_offset({}, "02.09", "nir") == (0.0001, 0.0)  # old baseline, no offset
-    assert scale_offset(meta, "05.00", "scl") == (1.0, 0.0)
+    # Earth Search harmonized the DNs: its flag wins over the stale raster:bands offset
+    assert scale_offset(meta, "05.00", "red", offset_applied=True) == (0.0001, 0.0)
+    # raw new-baseline data without a catalog flag: offset from metadata or from the baseline
+    assert scale_offset(meta, "05.00", "red", offset_applied=None) == (0.0001, -0.1)
+    assert scale_offset({}, "04.00", "nir", offset_applied=False) == (0.0001, -0.1)
+    assert scale_offset({}, "02.09", "nir", offset_applied=False) == (0.0001, 0.0)
+    assert scale_offset(meta, "05.00", "scl", offset_applied=True) == (1.0, 0.0)
+
+
+def test_max_ndvi_composite_skips_hazy_and_missing():
+    from frankenfields.imagery import max_ndvi_composite
+    v = np.array([[[0.30, np.nan]], [[0.75, np.nan]], [[0.50, 0.2]]], dtype=np.float32)  # 3 dates, 1x2 px
+    m = np.array([[[0.0, np.nan]], [[0.4, np.nan]], [[0.1, -0.1]]], dtype=np.float32)
+    cv, cm = max_ndvi_composite(v, m)
+    assert np.isclose(cv[0, 0], 0.75) and np.isclose(cm[0, 0], 0.4)  # NDMI from the same date
+    assert np.isclose(cv[0, 1], 0.2) and np.isclose(cm[0, 1], -0.1)
 
 
 def _scene(i, tile, date, cloud=1.0, baseline="05.00"):

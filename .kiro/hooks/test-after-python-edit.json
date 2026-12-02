@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Check pipeline code after edits",
+      "description": "After the agent edits pipeline or app code, run the English check and offline tests.",
+      "trigger": "PostFileSave",
+      "matcher": "(src/frankenfields|app|tests)/.*\\.py$",
+      "action": {
+        "type": "agent",
+        "prompt": "Python code changed ({{filePath}}). Before finishing, run `python3 scripts/check_english.py` and `.venv/bin/python -m pytest -m \"not network\" -q -x`, fix any failure, and keep geodata rules from .kiro/steering/geodata.md (explicit CRS, reflectance offset applied once, hectares in equal-area projection)."
+      }
+    }
+  ]
+}

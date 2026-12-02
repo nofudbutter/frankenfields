@@ -88,20 +88,24 @@ data-inventory tabs.
   newest processing baseline.
 - Per month: rank acquisition dates by mean cloud cover and keep up to 3 dates; a date uses all
   tiles intersecting the county.
-- Assets: `red` (B04), `nir` (B08), `swir16` (B11), `scl`. Reflectance = DN * scale + offset from
-  `raster:bands` (defaults 1e-4 and 0; offset -0.1 when the processing baseline is 04.00 or
-  later and metadata is missing). DN 0 is nodata.
+- Assets: `red` (B04), `nir` (B08), `swir16` (B11), `scl`. Reflectance = DN * 1e-4; the
+  baseline 04.00+ offset (-0.1) is applied only when the catalog has not harmonized the scene
+  (`earthsearch:boa_offset_applied` false). Earth Search's `raster:bands` offset is stale for
+  harmonized scenes and is ignored (verified on paired `_0_`/`_1_` items of the same date).
+  DN 0 is nodata.
 - SCL classes dropped: 0, 1, 3, 8, 9, 10, 11 (no data, saturated, shadow, clouds, cirrus, snow).
 - Per scene: NDVI = (nir - red) / (nir + red); NDMI = (nir - swir16) / (nir + swir16).
-- Monthly composite = nan-median over valid observations; observation counts are kept for the
-  coverage check.
+- Monthly composite = maximum-NDVI observation (NDMI from the same observation). The SCL misses
+  haze on some dates, and haze always lowers NDVI. Observation counts are kept for the coverage
+  check.
 - Reads run in a thread pool (I/O bound, GDAL releases the GIL); results are cached per county
   and year under `cache/`.
 
 ### Parcels (Requirement 2)
 - Segmentation image: three channels NDVI April, June, August (scaled to 0-1, gaps filled with
-  the channel median), Felzenszwalb graph segmentation (`scale=60`, `sigma=0.5`,
-  `min_size=30` px).
+  the channel median), Felzenszwalb graph segmentation (`scale=150`, `sigma=0.5`,
+  `min_size=50` px). Scale 150 was chosen by comparing 60/150/300/500 on Jinzhou 2020:
+  60 splits strip fields into slivers (54k parcels), 300+ merges strips with different crops.
 - Pixels outside the county are removed; segments are relabelled 1..N; parcels below 0.3 ha
   are dropped.
 - Cropland fraction per parcel from WorldCover class 40 (warped with nearest).

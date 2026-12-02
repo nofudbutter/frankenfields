@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "English-only and tests before commit",
+      "description": "Blocks git commit unless scripts/check_english.py and the offline test suite pass.",
+      "trigger": "PreToolUse",
+      "matcher": "execute_bash|shell|bash",
+      "timeout": 300,
+      "action": { "type": "command", "command": "python3 scripts/hooks/guard_commit.py" }
+    }
+  ]
+}

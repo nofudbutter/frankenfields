@@ -51,8 +51,9 @@ correctly aligned data.
 3. WHEN two inputs declare different coordinate reference systems THEN the system SHALL
    reproject explicitly and log it, including Albers definitions that differ only in a standard
    parallel.
-4. WHEN a Sentinel-2 asset declares a scale and offset in its metadata THEN the system SHALL
-   convert digital numbers to reflectance with that scale and offset before computing indices.
+4. WHEN converting Sentinel-2 digital numbers to reflectance THEN the system SHALL apply the
+   +1000 offset of processing baseline 04.00+ exactly once, honouring the catalog's
+   harmonization flag (`earthsearch:boa_offset_applied`) over per-asset metadata.
 5. WHEN a monthly composite has fewer than 2 usable observations for more than half of the
    county THEN the system SHALL mark that month as low coverage in the run log.
 

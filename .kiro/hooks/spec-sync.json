@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Keep the spec consistent",
+      "description": "When a spec file changes, re-check requirements, design and tasks against each other.",
+      "trigger": "PostFileSave",
+      "matcher": "\\.kiro/specs/.*\\.md$",
+      "action": {
+        "type": "agent",
+        "prompt": "A spec file changed ({{filePath}}). Check that requirements.md, design.md and tasks.md still agree (every acceptance criterion has a design section and a task; every task references requirements), update tasks.md checkboxes to match the code, and list any drift you fixed."
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Spec progress at session start",
+      "description": "Prints spec task progress, the next open task and the hackathon rules.",
+      "trigger": "SessionStart",
+      "action": { "type": "command", "command": "python3 scripts/hooks/session_status.py" }
+    }
+  ]
+}

@@ -28,6 +28,8 @@ from .runlog import Event, RunLog
 from .worldcover import CROPLAND, landcover
 
 TRAIN_YEARS = (2019, 2020)
+POOL_PATH = DEMO_DIR / "training_pool.parquet"
+TRAIN_COLS = ["code", "parcel_id", "year", "label", "area_ha", "cropland_frac", "wheat_frac", "maize_frac"] + FEATURES
 
 
 @dataclass
@@ -105,6 +107,7 @@ def build_training(county, params: Params, settings: Settings, log: RunLog, year
         df = pz.table.join(fr)
         df["label"] = lab
         df["year"] = year
+        df["code"] = county["code"]
         df = df[df["label"].notna()]
         df, removed = clean_by_template(df, "label", NDVI_COLS)
         log.ok("labels", f"{year}: phenology consistency filter removed "
@@ -116,20 +119,22 @@ def build_training(county, params: Params, settings: Settings, log: RunLog, year
     return train.reset_index()
 
 
-def load_or_build_training(county, params: Params, settings: Settings, log: RunLog, rebuild: bool = False) -> pd.DataFrame:
-    path = demo_dir(county["code"]) / "training_samples.parquet"
-    if path.exists() and not rebuild:
-        train = pd.read_parquet(path)
-        log.ok("labels", f"Loaded {len(train):,} bundled training parcels ({', '.join(map(str, sorted(train.year.unique())))})",
-               **{k: int(v) for k, v in train["label"].value_counts().items()})
-        return train
+def load_or_build_training(county, params: Params, settings: Settings, log: RunLog, rebuild: bool = False,
+                           years=TRAIN_YEARS) -> pd.DataFrame:
+    """Training parcels: the bundled pool if present, else this county's own samples (built on demand)."""
+    own = demo_dir(county["code"]) / "training_samples.parquet"
+    for path, what in ((POOL_PATH, "pooled"), (own, "county")):
+        if path.exists() and not rebuild:
+            train = pd.read_parquet(path)
+            log.ok("labels", f"Loaded {len(train):,} {what} training parcels from the {', '.join(map(str, sorted(train.year.unique())))} "
+                   f"crop maps", **{k: int(v) for k, v in train["label"].value_counts().items()})
+            return train
     if not settings.has_crop_maps:
-        raise FileNotFoundError("No bundled training samples for this county and no local crop maps configured")
-    train = build_training(county, params, settings, log)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    cols = ["parcel_id", "year", "label", "area_ha", "cropland_frac", "wheat_frac", "maize_frac"] + FEATURES
-    train[cols].to_parquet(path, index=False)
-    log.ok("labels", f"Saved {len(train):,} training parcels to {path.relative_to(DEMO_DIR.parent.parent)}")
+        raise FileNotFoundError("No bundled training samples and no local crop maps configured (local_data.toml)")
+    train = build_training(county, params, settings, log, years)
+    own.parent.mkdir(parents=True, exist_ok=True)
+    train[TRAIN_COLS].to_parquet(own, index=False)
+    log.ok("labels", f"Saved {len(train):,} training parcels for {county['name_en']}")
     return train
 
 
@@ -160,7 +165,8 @@ def classify_parcels(table: pd.DataFrame, train: pd.DataFrame, params: Params, l
 
 def run_analysis(code: str, year: int, params: Params | None = None, settings: Settings | None = None,
                  on_event: Callable[[Event], None] | None = None, out_root: Path | None = None,
-                 prefer: str = "tabpfn", rebuild_training: bool = False, inspect: bool = True) -> RunResult:
+                 prefer: str = "tabpfn", rebuild_training: bool = False, inspect: bool = True,
+                 train: pd.DataFrame | None = None, train_years=TRAIN_YEARS) -> RunResult:
     params = params or Params()
     settings = settings or Settings.load()
     log = RunLog(on_event)
@@ -173,7 +179,11 @@ def run_analysis(code: str, year: int, params: Params | None = None, settings: S
         inspect_inputs(settings, county, years=TRAIN_YEARS, log=log)
 
     pz = parcelize(county, year, params, settings, log)
-    train = load_or_build_training(county, params, settings, log, rebuild=rebuild_training)
+    if train is None:
+        train = load_or_build_training(county, params, settings, log, rebuild=rebuild_training, years=train_years)
+    else:
+        log.ok("labels", f"Using {len(train):,} training parcels supplied by the caller",
+               **{k: int(v) for k, v in train["label"].value_counts().items()})
     table, model = classify_parcels(pz.table, train, params, log, prefer)
 
     parcels = pz.geoms.merge(table.reset_index(), on="parcel_id", suffixes=("", "_t"))
@@ -187,7 +197,11 @@ def run_analysis(code: str, year: int, params: Params | None = None, settings: S
     run_dir = (out_root or settings.runs_dir) / str(code) / str(year)
     run_dir.mkdir(parents=True, exist_ok=True)
     keep = ["parcel_id", "area_ha", "cropland_frac", "is_cropland", "pattern", "confidence"] + [f"p_{p}" for p in PATTERNS] + FEATURES
-    parcels[keep + ["geometry"]].to_parquet(run_dir / "parcels.parquet", index=False)
+    out = parcels[keep + ["geometry"]].copy()
+    out.loc[out["pattern"] == NON_CROPLAND, "geometry"] = None  # only cropland parcels are drawn; keeps files small
+    for col in [f"p_{p}" for p in PATTERNS] + FEATURES + ["confidence", "cropland_frac"]:
+        out[col] = out[col].astype("float32")
+    out.to_parquet(run_dir / "parcels.parquet", index=False, compression="zstd")
     write_csv(patterns, run_dir / "pattern_report.csv")
     write_csv(crops, run_dir / "crop_report.csv")
     meta = {

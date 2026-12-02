@@ -69,36 +69,39 @@ class Scene:
         return int(self.date[5:7])
 
 
-def scale_offset(asset_extra: dict, baseline: str, band: str) -> tuple[float, float]:
-    """Reflectance = DN * scale + offset, taken from STAC `raster:bands` when present.
+def scale_offset(asset_extra: dict, baseline: str, band: str, offset_applied: bool | None = None) -> tuple[float, float]:
+    """Reflectance = DN * scale + offset.
 
-    Processing baseline 04.00+ shifted DNs by +1000 (offset -0.1). When the metadata is
-    missing we infer the offset from the baseline so NDVI is not biased low.
+    Processing baseline 04.00+ adds +1000 to DNs (offset -0.1). Earth Search harmonizes such
+    scenes and sets `earthsearch:boa_offset_applied: true`, yet still lists offset -0.1 in
+    `raster:bands`; applying it again drives red reflectance below zero and NDVI to ~1.
+    So the catalog flag wins over `raster:bands`; the baseline rule is used only when neither
+    says anything.
     """
     if band == "scl":
         return 1.0, 0.0
-    rb = (asset_extra or {}).get("raster:bands") or [{}]
-    scale = rb[0].get("scale")
-    offset = rb[0].get("offset")
-    if scale is None:
-        scale = 1e-4
-    if offset is None:
-        try:
-            offset = -0.1 if float(baseline) >= 4.0 else 0.0
-        except (TypeError, ValueError):
-            offset = 0.0
-    return float(scale), float(offset)
+    rb = ((asset_extra or {}).get("raster:bands") or [{}])[0]
+    scale = float(rb.get("scale") or 1e-4)
+    if offset_applied is True:
+        return scale, 0.0
+    if offset_applied is None and rb.get("offset") is not None:
+        return scale, float(rb["offset"])
+    try:
+        return scale, (-0.1 if float(baseline) >= 4.0 else 0.0)
+    except (TypeError, ValueError):
+        return scale, 0.0
 
 
 def parse_item(item) -> Scene | None:
     props = item.properties
     assets = {}
     baseline = str(props.get("s2:processing_baseline", "00.00"))
+    applied = props.get("earthsearch:boa_offset_applied")
     for band in BANDS:
         a = item.assets.get(band)
         if a is None:
             return None
-        s, o = scale_offset(a.extra_fields, baseline, band)
+        s, o = scale_offset(a.extra_fields, baseline, band, applied)
         assets[band] = AssetRef(a.href, s, o)
     tile = props.get("grid:code", "").replace("MGRS-", "") or item.id.split("_")[1]
     return Scene(item.id, item.datetime.date().isoformat(), tile, float(props.get("eo:cloud_cover", 100.0)), baseline, assets)
@@ -191,6 +194,19 @@ def _scene_indices(dn: dict[str, np.ndarray], scene: Scene) -> tuple[np.ndarray,
     return ndvi.astype(np.float32), ndmi.astype(np.float32)
 
 
+def max_ndvi_composite(stack_v: np.ndarray, stack_m: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Maximum-NDVI composite; NDMI comes from the same observation.
+
+    Haze and residual clouds that the SCL misses always lower NDVI, so the greenest clear
+    observation of the month is the most reliable one.
+    """
+    filled = np.where(np.isnan(stack_v), -np.inf, stack_v)
+    idx = np.argmax(filled, axis=0)
+    v = np.take_along_axis(stack_v, idx[None], axis=0)[0]
+    m = np.take_along_axis(stack_m, idx[None], axis=0)[0]
+    return v.astype(np.float32), m.astype(np.float32)
+
+
 @dataclass
 class Composites:
     grid: Grid
@@ -221,7 +237,7 @@ class Composites:
 
 def build_composites(grid: Grid, bbox: tuple, year: int, params: Params, log: RunLog,
                      inside: np.ndarray | None = None, cache_path: Path | None = None) -> Composites:
-    """Monthly nan-median NDVI/NDMI composites (March-September) on `grid`."""
+    """Monthly maximum-NDVI composites (March-September) on `grid`."""
     if cache_path and cache_path.exists():
         comp = Composites.load(cache_path)
         log.ok("imagery", f"Loaded cached composites for {year} ({cache_path.name})", cache=str(cache_path))
@@ -269,12 +285,7 @@ def build_composites(grid: Grid, bbox: tuple, year: int, params: Params, log: Ru
                 per_date_ndmi.append(d_ndmi)
             stack_v = np.stack(per_date_ndvi)
             stack_m = np.stack(per_date_ndmi)
-            with np.errstate(all="ignore"):
-                import warnings
-                with warnings.catch_warnings():
-                    warnings.simplefilter("ignore", category=RuntimeWarning)
-                    ndvi[mi] = np.nanmedian(stack_v, axis=0)
-                    ndmi[mi] = np.nanmedian(stack_m, axis=0)
+            ndvi[mi], ndmi[mi] = max_ndvi_composite(stack_v, stack_m)
             nobs[mi] = (~np.isnan(stack_v)).sum(axis=0).astype(np.uint8)
             used[str(month)] = [{"date": ss[0].date, "tiles": [x.tile for x in ss], "cloud": round(float(np.mean([x.cloud for x in ss])), 1),
                                  "ids": [x.id for x in ss]} for ss in dates]
