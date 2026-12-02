@@ -1,0 +1,6 @@
+# Copy to local_data.toml and point to your copies of the inputs (see README).
+[paths]
+boundary_dir = "/path/to/hebei_boundaries"   # folder with zone subfolders; county layers have a ctycode field
+wheat_zip = "/path/to/China_WinterWheat_Map30meter.zip"
+maize_dir = "/path/to/china_maize_30m"   # contains 2016/ ... 2020/ with classified-YYYY-Hebei-maize-ALBERS-v11.1.tif
+# cache_dir = "~/.cache/frankenfields"

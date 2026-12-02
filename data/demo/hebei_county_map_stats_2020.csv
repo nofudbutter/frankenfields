@@ -1,0 +1,173 @@
+code,name_en,city_en,zone,zone_name,area_km2,maize_ha,wheat_ha,wheat_and_maize_ha,maize_after_wheat_pct
+131025,Dacheng County,Langfang,east,East coastal plain,892.9,15477.7,750.8,292.3,1.9
+131026,Wenan County,Langfang,east,East coastal plain,1030.6,18794.6,6067.4,2617.4,13.9
+131081,Bazhou City,Langfang,east,East coastal plain,803.7,5395.6,1535.3,427.0,7.9
+131023,Yongqing County,Langfang,east,East coastal plain,760.3,5282.1,1308.2,372.0,7.0
+131022,Guan County,Langfang,east,East coastal plain,705.0,8598.8,9601.9,3347.0,38.9
+130230,Tanghai County,Tangshan,east,East coastal plain,747.7,5372.8,231.6,53.1,1.0
+131002,Anci District,Langfang,east,East coastal plain,592.3,3814.9,455.9,72.1,1.9
+130225,Laoting County,Tangshan,east,East coastal plain,1322.7,25740.9,8561.8,4918.6,19.1
+130224,Luannan County,Tangshan,east,East coastal plain,1139.9,32866.9,17234.3,11488.9,35.0
+131024,Xianghe County,Langfang,east,East coastal plain,447.9,6826.5,6134.6,2938.1,43.0
+131028,Dachang Hui Autonomous County,Langfang,east,East coastal plain,176.7,2018.0,842.0,382.5,19.0
+130322,Changli County,Qinhuangdao,east,East coastal plain,1168.6,15848.1,2160.1,578.9,3.7
+130229,Yutian County,Tangshan,east,East coastal plain,1161.1,24023.0,18143.0,6409.8,26.7
+131082,Sanhe City,Langfang,east,East coastal plain,635.8,10347.8,6666.7,3747.2,36.2
+130223,Luan County,Tangshan,east,East coastal plain,1024.6,20198.0,2952.5,1850.2,9.2
+130207,Fengnan District,Tangshan,east,East coastal plain,1639.8,44436.3,11009.5,5617.6,12.6
+130324,Lulong County,Qinhuangdao,east,East coastal plain,955.7,6136.6,266.3,12.9,0.2
+130303,Shanhaiguan District,Qinhuangdao,east,East coastal plain,234.7,186.9,120.8,0.2,0.1
+130283,Qianan County,Tangshan,east,East coastal plain,1226.2,12433.7,271.6,54.6,0.4
+130281,Zunhua City,Tangshan,east,East coastal plain,1508.6,13196.8,2995.6,1682.6,12.8
+130227,Qianxi County,Tangshan,east,East coastal plain,1444.3,1821.6,210.7,0.5,0.0
+130323,Funing County,Qinhuangdao,east,East coastal plain,1619.7,5637.4,1068.8,12.2,0.2
+130321,Qinglong Manchu Autonomous County,Qinhuangdao,east,East coastal plain,3513.2,1892.2,264.0,1.1,0.1
+130208,Fengrun District,Tangshan,east,East coastal plain,1137.4,31264.6,18438.8,12033.9,38.5
+130204,Guye District,Tangshan,east,East coastal plain,217.6,1598.8,85.3,10.1,0.6
+130205,Kaiping District,Tangshan,east,East coastal plain,204.5,1770.3,234.8,71.0,4.0
+130202,Lunan District,Tangshan,east,East coastal plain,248.5,4589.0,1831.1,1110.8,24.2
+130203,Lubei District,Tangshan,east,East coastal plain,239.7,4686.1,1300.0,618.2,13.2
+130304,Beidaihe District,Qinhuangdao,east,East coastal plain,116.9,51.0,211.8,0.2,0.4
+130302,Haigang District,Qinhuangdao,east,East coastal plain,139.5,167.4,46.5,0.3,0.2
+131003,Guangyang District,Langfang,east,East coastal plain,366.3,1070.8,1526.5,102.9,9.6
+131126,Gucheng County,Hengshui,southeast,Heilonggang low plain,967.1,54414.2,44100.7,35167.2,64.6
+131121,Zaoqiang County,Hengshui,southeast,Heilonggang low plain,892.3,52574.6,40400.0,33524.5,63.8
+131181,Jizhou City,Hengshui,southeast,Heilonggang low plain,914.3,45955.7,43089.6,26901.0,58.5
+131102,Taocheng District,Hengshui,southeast,Heilonggang low plain,595.0,17648.2,17789.8,8834.0,50.1
+130928,Wuqiao County,Cangzhou,southeast,Heilonggang low plain,584.4,28800.7,37410.3,22682.2,78.8
+131127,Jing County,Hengshui,southeast,Heilonggang low plain,1186.6,71065.3,66712.4,50223.1,70.7
+131122,Wuyi County,Hengshui,southeast,Heilonggang low plain,821.8,52873.6,31269.5,26885.6,50.8
+131128,Fucheng County,Hengshui,southeast,Heilonggang low plain,707.8,33271.8,34803.0,22671.7,68.1
+130923,Dongguang County,Cangzhou,southeast,Heilonggang low plain,703.4,37411.1,40448.4,29736.3,79.5
+131182,Shenzhou City,Hengshui,southeast,Heilonggang low plain,1235.5,37660.9,62248.9,24768.4,65.8
+131123,Wuqiang County,Hengshui,southeast,Heilonggang low plain,446.2,22747.5,17173.2,12292.0,54.0
+130925,Yanshan County,Cangzhou,southeast,Heilonggang low plain,792.9,27411.9,26720.9,15102.4,55.1
+130927,Nanpi County,Cangzhou,southeast,Heilonggang low plain,802.3,46631.9,39514.1,32209.9,69.1
+130981,Botou City,Cangzhou,southeast,Heilonggang low plain,1012.8,34432.4,22693.3,15597.4,45.3
+131125,Anping County,Hengshui,southeast,Heilonggang low plain,492.8,25218.8,14291.5,11236.7,44.6
+130930,Mengcun Hui Autonomous County,Cangzhou,southeast,Heilonggang low plain,379.6,11534.2,9842.1,5950.8,51.6
+131124,Raoyang County,Hengshui,southeast,Heilonggang low plain,569.9,19318.3,13188.6,6670.6,34.5
+130929,Xian County,Cangzhou,southeast,Heilonggang low plain,1182.4,47256.7,23655.1,16991.2,36.0
+130924,Haixing County,Cangzhou,southeast,Heilonggang low plain,857.8,9004.1,2694.5,576.1,6.4
+130903,Yunhe District,Cangzhou,southeast,Heilonggang low plain,141.5,561.8,645.3,83.1,14.8
+130926,Suning County,Cangzhou,southeast,Heilonggang low plain,511.5,23780.7,16470.7,12869.0,54.1
+130921,Cang County,Cangzhou,southeast,Heilonggang low plain,1535.8,27744.9,19797.1,9244.6,33.3
+130984,Hejian City,Cangzhou,southeast,Heilonggang low plain,1330.5,45616.2,17258.8,13086.4,28.7
+130983,Huanghua City,Cangzhou,southeast,Heilonggang low plain,2130.2,19665.7,9612.7,1127.6,5.7
+130922,Qing County,Cangzhou,southeast,Heilonggang low plain,983.5,14092.3,3336.3,1660.4,11.8
+130982,Renqiu City,Cangzhou,southeast,Heilonggang low plain,1018.9,29684.7,15253.0,9917.4,33.4
+130902,Xinhua District,Cangzhou,southeast,Heilonggang low plain,61.7,405.0,145.3,40.9,10.1
+130423,Linzhang County,Handan,central_south,Central-south plain,747.8,47459.3,44511.1,36900.8,77.8
+130434,Wei County,Handan,central_south,Central-south plain,854.7,42499.4,44805.0,31392.9,73.9
+130424,Chengan County,Handan,central_south,Central-south plain,483.5,27020.1,23450.0,19242.1,71.2
+130425,Daming County,Handan,central_south,Central-south plain,1056.4,62126.2,47222.8,36231.8,58.3
+130427,Ci County,Handan,central_south,Central-south plain,1014.1,31004.6,21564.1,16634.2,53.7
+130432,Guangping County,Handan,central_south,Central-south plain,316.1,16021.5,14819.6,11281.1,70.4
+130428,Feixiang County,Handan,central_south,Central-south plain,503.2,29083.0,25972.7,21248.0,73.1
+130421,Handan County,Handan,central_south,Central-south plain,527.7,13282.6,7397.3,5168.9,38.9
+130426,She County,Handan,central_south,Central-south plain,1507.4,9288.2,350.0,70.3,0.8
+130433,Guantao County,Handan,central_south,Central-south plain,455.2,24819.0,25460.0,18569.5,74.8
+130429,Yongnian County,Handan,central_south,Central-south plain,888.5,46120.4,36128.0,31783.5,68.9
+130481,Wuan City,Handan,central_south,Central-south plain,1812.8,24093.5,1058.3,829.3,3.4
+130431,Jize County,Handan,central_south,Central-south plain,336.3,20297.7,20310.5,16657.0,82.1
+130435,Quzhou County,Handan,central_south,Central-south plain,680.0,37291.7,37048.6,29170.0,78.2
+130430,Qiu County,Handan,central_south,Central-south plain,442.7,20104.6,17868.1,13358.2,66.4
+130582,Shahe City,Xingtai,central_south,Central-south plain,977.2,25155.7,10322.3,8935.8,35.5
+130535,Linxi County,Xingtai,central_south,Central-south plain,552.0,36875.7,35423.0,29855.3,81.0
+130527,Nanhe County,Xingtai,central_south,Central-south plain,406.2,24580.4,25236.8,20412.6,83.0
+130503,Qiaoxi District,Xingtai,central_south,Central-south plain,92.5,1358.4,208.1,75.7,5.6
+130532,Pingxiang County,Xingtai,central_south,Central-south plain,409.6,20965.4,20917.4,15631.2,74.6
+130534,Qinghe County,Xingtai,central_south,Central-south plain,502.1,24451.2,18559.9,14608.8,59.7
+130526,Ren County,Xingtai,central_south,Central-south plain,432.7,23688.1,25855.7,19232.5,81.2
+130521,Xingtai County,Xingtai,central_south,Central-south plain,1994.8,30434.2,4476.1,3246.5,10.7
+130531,Guangzong County,Xingtai,central_south,Central-south plain,514.4,13273.0,8044.7,4824.0,36.3
+130533,Wei County,Xingtai,central_south,Central-south plain,1000.9,22207.5,11834.6,8485.0,38.2
+130523,Neiqiu County,Xingtai,central_south,Central-south plain,775.3,29375.7,17168.0,15484.8,52.7
+130529,Julu County,Xingtai,central_south,Central-south plain,633.3,30347.2,29699.4,20267.0,66.8
+130581,Nangong City,Xingtai,central_south,Central-south plain,859.5,37832.8,17811.2,13498.8,35.7
+130525,Longyao County,Xingtai,central_south,Central-south plain,754.6,49172.1,52766.9,43587.0,88.6
+130522,Lincheng County,Xingtai,central_south,Central-south plain,784.7,25293.0,9662.0,7825.3,30.9
+130530,Xinhe County,Xingtai,central_south,Central-south plain,362.8,16897.9,17647.9,9273.2,54.9
+130524,Baixiang County,Xingtai,central_south,Central-south plain,263.8,16344.3,16609.8,13439.6,82.2
+130127,Gaoyi County,Shijiazhuang,central_south,Central-south plain,225.7,13823.6,13127.0,11644.6,84.2
+130129,Zanhuang County,Shijiazhuang,central_south,Central-south plain,835.9,18748.9,3513.4,2958.8,15.8
+130528,Ningjin County,Xingtai,central_south,Central-south plain,1097.6,67203.5,78833.4,61610.5,91.7
+130133,Zhao County,Shijiazhuang,central_south,Central-south plain,675.6,34769.1,38465.5,31962.0,91.9
+130132,Yuanshi County,Shijiazhuang,central_south,Central-south plain,674.4,33531.9,18458.6,16453.3,49.1
+130124,Luancheng County,Shijiazhuang,central_south,Central-south plain,355.6,13594.4,13352.7,9383.3,69.0
+130121,Jingxing County,Shijiazhuang,central_south,Central-south plain,1388.7,15400.5,604.1,251.6,1.6
+130181,Xinji City,Shijiazhuang,central_south,Central-south plain,940.6,48480.1,55716.6,40291.4,83.1
+130183,Jinzhou City,Shijiazhuang,central_south,Central-south plain,607.1,17349.1,20321.4,12546.1,72.3
+130185,Luquan City,Shijiazhuang,central_south,Central-south plain,607.5,12381.9,8790.8,5272.9,42.6
+130182,Gaocheng City,Shijiazhuang,central_south,Central-south plain,809.7,29446.9,35903.5,24157.0,82.0
+130130,Wuji County,Shijiazhuang,central_south,Central-south plain,501.8,28663.1,29669.4,24588.3,85.8
+130128,Shenze County,Shijiazhuang,central_south,Central-south plain,295.6,13742.8,14269.0,9914.4,72.1
+130123,Zhengding County,Shijiazhuang,central_south,Central-south plain,483.5,15746.1,18166.1,11907.6,75.6
+130184,Xinle City,Shijiazhuang,central_south,Central-south plain,526.6,23717.0,24433.9,17956.9,75.7
+130683,Anguo City,Baoding,central_south,Central-south plain,485.8,14519.7,15951.3,8131.0,56.0
+130637,Boye County,Baoding,central_south,Central-south plain,337.6,9508.2,11884.3,6420.6,67.5
+130125,Xingtang County,Shijiazhuang,central_south,Central-south plain,963.1,36343.7,22370.8,18724.3,51.5
+130682,Dingzhou City,Baoding,central_south,Central-south plain,1277.2,58218.6,65141.1,46414.5,79.7
+130126,Lingshou County,Shijiazhuang,central_south,Central-south plain,1061.3,20497.0,6861.8,5210.7,25.4
+130131,Pingshan County,Shijiazhuang,central_south,Central-south plain,2651.5,15953.8,2088.0,986.8,6.2
+130635,Li County,Baoding,central_south,Central-south plain,648.9,26000.9,25770.6,16518.6,63.5
+130631,Wangdou County,Baoding,central_south,Central-south plain,372.8,18496.2,23163.3,16601.5,89.8
+130628,Gaoyang County,Baoding,central_south,Central-south plain,491.4,20992.8,17338.1,11882.9,56.6
+130634,Quyang County,Baoding,central_south,Central-south plain,1077.7,20587.1,7868.2,5784.3,28.1
+130622,Qingyuan County,Baoding,central_south,Central-south plain,848.7,30114.6,35127.9,21782.0,72.3
+130604,Nanshi District,Baoding,central_south,Central-south plain,122.0,578.9,1137.4,416.1,71.9
+130624,Fuping County,Baoding,central_south,Central-south plain,2492.4,4446.5,72.4,0.9,0.0
+130632,Anxin County,Baoding,central_south,Central-south plain,736.9,17752.1,23458.7,12475.0,70.3
+130636,Shunping County,Baoding,central_south,Central-south plain,714.6,15010.6,5605.7,3684.4,24.5
+130627,Tang County,Baoding,central_south,Central-south plain,1410.8,24758.2,8046.3,5328.4,21.5
+130621,Mancheng County,Baoding,central_south,Central-south plain,631.6,11232.0,6556.6,5197.3,46.3
+130625,Xushui County,Baoding,central_south,Central-south plain,718.8,26067.1,29139.8,19720.4,75.7
+130629,Rongcheng County,Baoding,central_south,Central-south plain,314.6,7106.9,8111.6,4430.2,62.3
+130638,Xiong County,Baoding,central_south,Central-south plain,511.9,7704.4,1900.9,1000.7,13.0
+130626,Dingxing County,Baoding,central_south,Central-south plain,709.1,30408.8,31270.6,21839.4,71.8
+130684,Gaobeidian City,Baoding,central_south,Central-south plain,682.0,16068.3,15464.8,6442.9,40.1
+130633,Yi County,Baoding,central_south,Central-south plain,2549.1,19919.3,8606.2,5560.0,27.9
+130630,Laiyuan County,Baoding,central_south,Central-south plain,2435.3,9033.8,166.0,9.7,0.1
+130681,Zhuozhou City,Baoding,central_south,Central-south plain,743.5,16840.0,15583.2,8224.4,48.8
+130623,Laishui County,Baoding,central_south,Central-south plain,1647.2,10228.3,3651.3,2224.2,21.7
+130107,Jingxing Mining District,Shijiazhuang,central_south,Central-south plain,65.1,493.9,54.3,4.0,0.8
+130108,Yuhua District,Shijiazhuang,central_south,Central-south plain,72.5,196.2,367.6,56.5,28.8
+130102,Changan District,Shijiazhuang,central_south,Central-south plain,111.7,706.4,1041.2,250.7,35.5
+130103,Qiaodong District,Shijiazhuang,central_south,Central-south plain,59.8,67.3,81.9,5.5,8.2
+130104,Qiaoxi District,Shijiazhuang,central_south,Central-south plain,66.8,0.4,52.6,0.0,0.0
+130105,Xinhua District,Shijiazhuang,central_south,Central-south plain,100.9,622.4,560.1,222.6,35.8
+130402,Hanshan District,Handan,central_south,Central-south plain,18.1,337.0,329.9,221.6,65.8
+130406,Fengfeng Mining District,Handan,central_south,Central-south plain,331.6,3819.0,1655.8,1162.1,30.4
+130403,Congtai District,Handan,central_south,Central-south plain,42.0,5.3,58.4,0.4,8.5
+130502,Qiaodong District,Xingtai,central_south,Central-south plain,40.5,176.3,100.4,51.7,29.3
+130602,Xinshi District,Baoding,central_south,Central-south plain,146.6,2814.8,2670.8,1689.6,60.0
+130603,Beishi District,Baoding,central_south,Central-south plain,92.9,1507.1,1759.0,1046.6,69.4
+130404,Fuxing District,Handan,central_south,Central-south plain,38.8,131.8,91.4,21.2,16.0
+130726,Yu County,Zhangjiakou,north,North mountains and plateau,3201.4,41683.0,358.3,45.2,0.1
+130727,Yangyuan County,Zhangjiakou,north,North mountains and plateau,1857.9,25148.2,63.4,3.7,0.0
+130731,Zhuolu County,Zhangjiakou,north,North mountains and plateau,2802.1,32436.9,246.1,36.3,0.1
+130730,Huailai County,Zhangjiakou,north,North mountains and plateau,1789.8,17957.2,174.4,21.2,0.1
+130728,Huaian County,Zhangjiakou,north,North mountains and plateau,1688.9,25204.0,110.8,17.0,0.1
+130721,Xuanhua County,Zhangjiakou,north,North mountains and plateau,2105.8,36335.4,132.8,14.5,0.0
+130822,Xinglong County,Chengde,north,North mountains and plateau,3131.2,871.4,122.7,1.4,0.2
+130729,Wanquan County,Zhangjiakou,north,North mountains and plateau,1157.7,15315.3,111.3,10.7,0.1
+130827,Kuancheng Manchu Autonomous County,Chengde,north,North mountains and plateau,1943.1,1102.7,105.0,0.7,0.1
+130733,Chongli County,Zhangjiakou,north,North mountains and plateau,2331.3,5422.8,38.0,2.2,0.0
+130824,Luanping County,Chengde,north,North mountains and plateau,3192.6,2334.0,200.0,2.4,0.1
+130725,Shangyi County,Zhangjiakou,north,North mountains and plateau,2630.8,29130.2,81.6,4.7,0.0
+130732,Chicheng County,Zhangjiakou,north,North mountains and plateau,5284.5,28708.5,409.8,57.9,0.2
+130722,Zhangbei County,Zhangjiakou,north,North mountains and plateau,4172.6,55730.6,58.4,2.6,0.0
+130823,Pingquan County,Chengde,north,North mountains and plateau,3286.9,10252.5,606.1,15.3,0.1
+130821,Chengde County,Chengde,north,North mountains and plateau,3980.7,8451.7,477.2,22.3,0.3
+130724,Guyuan County,Zhangjiakou,north,North mountains and plateau,3598.4,72395.9,38.4,5.8,0.0
+130825,Longhua County,Chengde,north,North mountains and plateau,5476.8,6394.9,793.1,21.2,0.3
+130826,Fengning Manchu Autonomous County,Chengde,north,North mountains and plateau,8744.7,28916.5,895.8,51.8,0.2
+130723,Kangbao County,Zhangjiakou,north,North mountains and plateau,3370.3,24476.3,41.5,4.4,0.0
+130828,Weichang Manchu-Mongol Autonomous County,Chengde,north,North mountains and plateau,9056.2,21485.8,1126.8,42.7,0.2
+130703,Qiaoxi District,Zhangjiakou,north,North mountains and plateau,151.8,848.0,27.6,1.3,0.2
+130702,Qiaodong District,Zhangjiakou,north,North mountains and plateau,101.4,622.6,36.0,3.5,0.6
+130705,Xuanhua District,Zhangjiakou,north,North mountains and plateau,149.9,699.2,15.4,0.4,0.1
+130706,Xiahuayuan District,Zhangjiakou,north,North mountains and plateau,430.9,7754.6,11.9,1.2,0.0
+130802,Shuangqiao District,Chengde,north,North mountains and plateau,385.8,309.9,57.5,0.7,0.2
+130803,Shuangluan District,Chengde,north,North mountains and plateau,184.8,107.0,10.9,0.5,0.5
+130804,Yingshouyingzi Mining District,Chengde,north,North mountains and plateau,147.4,80.2,6.9,0.1,0.1

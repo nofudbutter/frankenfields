@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.hypothesis/
+
+# Local data and caches (never commit raw third-party data)
+local_data.toml
+cache/
+runs/
+*.tif
+*.tiff
+*.zip
+*.rar
+*.shp
+*.shx
+*.dbf
+*.prj
+*.sbn
+*.sbx
+!data/demo/**
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
